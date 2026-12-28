@@ -135,7 +135,7 @@ select option{background:#15202e;color:#eef6ff}
     <div class="hdr">
       <div>
         <div class="title">Mastiff Canbus BDI Arıza Kod Klavuzu</div>
-        <div class="sub">Gösterge LED durumunu seç (Kapalı / Sürekli / Yanıp Sönüyor)</div>
+        
       </div>
       <div style="min-width:220px">
         <label for="lang">Language</label>
@@ -153,7 +153,6 @@ select option{background:#15202e;color:#eef6ff}
       <div class="sep"></div>
       <div class="row">
         <div><label for="codeInput"></label><input id="codeInput" type="number" min="0" max="242" placeholder="0–242"></div>
-        <div><label for="zapi"></label><input id="zapi" type="number" min="0" max="255" placeholder="0–255"></div>
         <div style="align-self:end"><button class="btn" id="decodeBtn">Decode</button></div>
       </div>
     </div>
@@ -310,10 +309,6 @@ const master = {
   "FORW + BACK",
   80
  ],
- "79": [
-  "INCORRECT START",
-  null
- ],
  "78": [
   "VACC NOT OK",
   78
@@ -325,10 +320,6 @@ const master = {
  "62": [
   "TH. PROTECTION",
   62
- ],
- "66": [
-  "BATTERY LOW",
-  null
  ],
  "221": [
   "HANDBRAKE",
@@ -350,17 +341,9 @@ const master = {
   "SENS MOT TEMP KO",
   68
  ],
- "249": [
-  "CHECK UP NEEDED",
-  null
- ],
  "248": [
   "NO CAN MSG.",
   67
- ],
- "247": [
-  "DATA ACQUISITION",
-  null
  ],
  "246": [
   "EB. DRIV.OPEN",
@@ -374,10 +357,6 @@ const master = {
   "WATCHDOG",
   8
  ],
- "126": [
-  "WAITING FOR SUP1",
-  null
- ],
  "204": [
   "BRAKE RUN OUT",
   63
@@ -389,10 +368,6 @@ const master = {
  "37": [
   "CONTACTOR CLOSED",
   37
- ],
- "136": [
-  "CURR.SENS.RANGE",
-  null
  ],
  "228": [
   "TILLER OPEN",
@@ -438,10 +413,6 @@ const master = {
   "OPEN COIL EV.",
   15
  ],
- "124": [
-  "WAITING FOR SUP2",
-  null
- ],
  "216": [
   "EB. COIL OPEN",
   43
@@ -449,10 +420,6 @@ const master = {
  "230": [
   "LC COIL OPEN",
   22
- ],
- "224": [
-  "WAITING FOR NODE",
-  null
  ],
  "253": [
   "FIELD ORIENT. KO",
@@ -501,10 +468,6 @@ const master = {
  "227": [
   "HW FAULT",
   32
- ],
- "176": [
-  "EVP COIL SHORT.",
-  null
  ],
  "210": [
   "WRONG RAM MEM.",
@@ -578,21 +541,9 @@ const master = {
   "COIL SHOR. EB.",
   76
  ],
- "185": [
-  "TILLER ERROR",
-  null
- ],
- "186": [
-  "WAIT MOT.P STILL",
-  null
- ],
  "187": [
   "LIFT+LOW / 2 REQ",
   49
- ],
- "188": [
-  "PUMP VACC NOT OK",
-  null
  ],
  "189": [
   "PUMP INC START",
@@ -618,10 +569,6 @@ const master = {
   "PUMP I NO ZERO",
   56
  ],
- "192": [
-  "PUMP VACC RANGE",
-  null
- ],
  "175": [
   "SPEED OVERHEAD",
   81
@@ -646,18 +593,6 @@ const master = {
   "SPEED FB.ERR. XX",
   3
  ],
- "135": [
-  "CURR.SENS.NULL",
-  null
- ],
- "159": [
-  "HVIL FAIL",
-  null
- ],
- "162": [
-  "POS.EB.SHORT PIN",
-  null
- ],
  "163": [
   "ED SLIP MISMATCH",
   7
@@ -666,25 +601,9 @@ const master = {
   "POS.EB.SHORT GND",
   84
  ],
- "161": [
-  "RPM HIGH",
-  null
- ],
- "160": [
-  "SENS BAT TEMP KO",
-  null
- ],
  "170": [
   "WRONG KEY VOLT.",
   41
- ],
- "158": [
-  "NOT RDY DRV.POW.",
-  null
- ],
- "157": [
-  "FAULT DRV.POWER",
-  null
  ],
  "155": [
   "WAIT MOTOR STILL",
@@ -718,10 +637,6 @@ const master = {
   "NO CAN MSG DISP",
   66
  ],
- "149": [
-  "WRONG PERFORM.",
-  null
- ],
  "148": [
   "BMS NOT READY",
   81
@@ -738,10 +653,6 @@ const master = {
   "SAFETY SW.    XX",
   87
  ],
- "144": [
-  "SAFETY WARN.  XX",
-  null
- ],
  "143": [
   "SAFETY INIT.  XX",
   87
@@ -753,62 +664,6 @@ const master = {
  "141": [
   "STO-SS1 ACTIVEXX",
   72
- ],
- "140": [
-  "1175 NOT ACTIVE",
-  null
- ],
- "139": [
-  "THERM.PU.SENS.KO",
-  null
- ],
- "138": [
-  "BACK EMF HIGH",
-  null
- ],
- "137": [
-  "SLAVE MOT ALARM",
-  null
- ],
- "134": [
-  "HYDRO OUTMISM.XX",
-  null
- ],
- "133": [
-  "PUMP MOT ALARM",
-  null
- ],
- "132": [
-  "SCHED. OVERFILL",
-  null
- ],
- "231": [
-  "ECC FAIL",
-  null
- ],
- "225": [
-  "MPU VIOLATION",
-  null
- ],
- "130": [
-  "EPS NOT ACTIVE",
-  null
- ],
- "129": [
-  "EPS PDO3TX ER XX",
-  null
- ],
- "128": [
-  "EPS PDO STOP  XX",
-  null
- ],
- "127": [
-  "STOP FROM EPS",
-  null
- ],
- "123": [
-  "CAN FR.COUNTERXX",
-  null
  ]
 };
 const normal = {
@@ -1110,6 +965,28 @@ const notes = {
   "source_tr": "Motor Sürücü (Bu hata yalnızca araç dururken gösterilir)",
   "source_en": "Motor Controller (shown only while the vehicle is stationary)"
  },
+ "30": {
+  "src": "Motor Sürücü (Bu hata yalnızca araç dururken gösterilir)",
+  "title_tr": "MOTOR FAZ B- KAÇAĞI",
+  "meaning_tr": "Motor fazları ile B- arasında düşük empedans hatası",
+  "action_tr": "Motor fazları - motor gövdesi veya B- ' ye temasını gider \n Faz kabloları sağlam ise motor fazla bobinlerinde hasar var mı kontrol et, gerekirse motor değiştir \n Motor fazlarını söktükten sonra B- ile kısa devam ediyorsa motor sürücü değiştir",
+  "title_en": "INIT VMN LOW XX",
+  "meaning_en": "Low impedance was detected between the motor phases and B-.",
+  "action_en": "Remove any contact between the motor phases and motor chassis or B-.\nIf phase cables are intact, check the motor phase windings for damage and replace the motor if required.\nIf the short to B- remains after disconnecting the motor phases, replace the motor controller.",
+  "source_tr": "Motor Sürücü (Bu hata yalnızca araç dururken gösterilir)",
+  "source_en": "Motor Controller (shown only while the vehicle is stationary)"
+ },
+ "31": {
+  "src": "Motor Sürücü (Bu hata yalnızca araç dururken gösterilir)",
+  "title_tr": "MOTOR FAZ B+ KAÇAĞI",
+  "meaning_tr": "Motor fazları ile B+ arasında düşük empedans hatası",
+  "action_tr": "Motor fazları - motor gövdesi veya B+ ' ye temasını gider \n Faz kabloları sağlam ise motor fazla bobinlerinde hasar var mı kontrol et, gerekirse motor değiştir \n Motor fazlarını söktükten sonra B+ ile kısa devam ediyorsa motor sürücü değiştir",
+  "title_en": "INIT VMN HIGH XX",
+  "meaning_en": "Low impedance was detected between the motor phases and B+.",
+  "action_en": "Remove any contact between the motor phases and motor chassis or B+.\nIf phase cables are intact, check the motor phase windings for damage and replace the motor if required.\nIf the short to B+ remains after disconnecting the motor phases, replace the motor controller.",
+  "source_tr": "Motor Sürücü (Bu hata yalnızca araç dururken gösterilir)",
+  "source_en": "Motor Controller (shown only while the vehicle is stationary)"
+ },
  "37": {
   "src": "Motor Sürücü (Bu hata yalnızca araç dururken gösterilir)",
   "title_tr": "ANA KONTAKTÖR YAPIŞTI",
@@ -1129,6 +1006,17 @@ const notes = {
   "title_en": "CONTACTOR OPEN",
   "meaning_en": "The main contactor power contact is not closing.",
   "action_en": "Check the main contactor and replace it if required.",
+  "source_tr": "Motor Sürücü (Bu hata yalnızca araç dururken gösterilir)",
+  "source_en": "Motor Controller (shown only while the vehicle is stationary)"
+ },
+ "53": {
+  "src": "Motor Sürücü (Bu hata yalnızca araç dururken gösterilir)",
+  "title_tr": "AKIM SENSÖR HATASI",
+  "meaning_tr": "Sürücü akım sensörü hatası algılandı. Araç dururken akım sensör verisi akım gösteriyor",
+  "action_tr": "Sürücüyü değiştir.",
+  "title_en": "STBY I HIGH",
+  "meaning_en": "A controller current sensor fault was detected. Current is measured while the vehicle is stationary.",
+  "action_en": "Replace the controller.",
   "source_tr": "Motor Sürücü (Bu hata yalnızca araç dururken gösterilir)",
   "source_en": "Motor Controller (shown only while the vehicle is stationary)"
  },
@@ -1154,6 +1042,17 @@ const notes = {
   "source_tr": "Motor Sürücü (Bu hata yalnızca araç dururken gösterilir)",
   "source_en": "Motor Controller (shown only while the vehicle is stationary)"
  },
+ "65": {
+  "src": "Motor Sürücü (Bu hata yalnızca araç dururken gösterilir)",
+  "title_tr": "MOTOR SICAKLIĞI ÇOK YÜKSEK",
+  "meaning_tr": "Motor sıcaklığı izin verilen en üst limit aştı",
+  "action_tr": "Motor aşırı yük altında, yükü azalt motorun soğumasına izin ver",
+  "title_en": "MOTOR TEMPERAT.",
+  "meaning_en": "Motor temperature has exceeded the maximum allowed limit.",
+  "action_en": "Reduce motor load and allow the motor to cool down.",
+  "source_tr": "Motor Sürücü (Bu hata yalnızca araç dururken gösterilir)",
+  "source_en": "Motor Controller (shown only while the vehicle is stationary)"
+ },
  "74": {
   "src": "Motor Sürücü (Bu hata yalnızca araç dururken gösterilir)",
   "title_tr": "ANA KONTAKTÖR BOBİN SÜRÜCÜSÜ KISA DEVRE",
@@ -1176,6 +1075,28 @@ const notes = {
   "source_tr": "Motor Sürücü (Bu hata yalnızca araç dururken gösterilir)",
   "source_en": "Motor Controller (shown only while the vehicle is stationary)"
  },
+ "78": {
+  "src": "Motor Sürücü (Bu hata yalnızca araç dururken gösterilir)",
+  "title_tr": "POT MISMATCH",
+  "meaning_tr": "AUX POT giriş hatası",
+  "action_tr": "Aux pot giriş parametresini kontrol et, düzelt",
+  "title_en": "POT MISMATCH",
+  "meaning_en": "An AUX POT input fault was detected.",
+  "action_en": "Check and correct the auxiliary potentiometer input parameter.",
+  "source_tr": "Motor Sürücü (Bu hata yalnızca araç dururken gösterilir)",
+  "source_en": "Motor Controller (shown only while the vehicle is stationary)"
+ },
+ "80": {
+  "src": "Motor Sürücü (Bu hata yalnızca araç dururken gösterilir)",
+  "title_tr": "OTONOM SÜRÜŞ HEARTBEAT HATASI",
+  "meaning_tr": "Otonom sürüş periyodik güvenlik mesajı gelmedi hatası",
+  "action_tr": "CANBUS bağlantı pinlerini (ZAPI->A30 A31 CURTIS 23 35) kablolarını kontrol et ",
+  "title_en": "AGV",
+  "meaning_en": "The periodic autonomous-driving safety heartbeat message was not received.",
+  "action_en": "Check CAN bus connection pins and wiring (Zapi: A30, A31 / Curtis: 23, 35).",
+  "source_tr": "Motor Sürücü (Bu hata yalnızca araç dururken gösterilir)",
+  "source_en": "Motor Controller (shown only while the vehicle is stationary)"
+ },
  "86": {
   "src": "Motor Sürücü (Bu hata yalnızca araç dururken gösterilir)",
   "title_tr": "GAZ PEDALI SİNYALİ KESİLDİ HATASI",
@@ -1187,6 +1108,50 @@ const notes = {
   "source_tr": "Motor Sürücü (Bu hata yalnızca araç dururken gösterilir)",
   "source_en": "Motor Controller (shown only while the vehicle is stationary)"
  },
+ "72": {
+  "src": "Motor Sürücü (Bu hata yalnızca araç dururken gösterilir)",
+  "title_tr": "STO-SS1 AKTİF",
+  "meaning_tr": "Otonom sürüşlü araçta SS1-STO hatası",
+  "action_tr": "---",
+  "title_en": "STO/SS1 Active",
+  "meaning_en": "An STO/SS1 safety condition or diagnostic fault is active in the autonomous-driving safety interface.",
+  "action_en": "Check the STO/SS1 safety inputs, autonomous-driving interface wiring, related parameters, and controller diagnostic logs. Clear the cause and retest.",
+  "source_tr": "Motor Sürücü (Bu hata yalnızca araç dururken gösterilir)",
+  "source_en": "Motor Controller (shown only while the vehicle is stationary)"
+ },
+ "87": {
+  "src": "Motor Sürücü (Bu hata yalnızca araç dururken gösterilir)",
+  "title_tr": "OTONOM SÜRÜŞ GÜVENLİK ÖLÇÜM HATASI",
+  "meaning_tr": "Otonom sürüş STO veya SS1 ölçüm hatası",
+  "action_tr": "ZAPI SS1 ve STO parametrelerini kontrol et, gerekirse düzelt",
+  "title_en": "SAFETY DIAG. XX",
+  "meaning_en": "An autonomous-driving STO or SS1 diagnostic measurement fault was detected.",
+  "action_en": "Check and correct the Zapi SS1 and STO parameters if required.",
+  "source_tr": "Motor Sürücü (Bu hata yalnızca araç dururken gösterilir)",
+  "source_en": "Motor Controller (shown only while the vehicle is stationary)"
+ },
+ "82": {
+  "src": "Motor Sürücü (Bu hata yalnızca araç dururken gösterilir)",
+  "title_tr": "SENSOR BESLEMESİ AŞIRI YÜKSEK veya AŞIRI DÜŞÜK AKIM HATASI",
+  "meaning_tr": "Pot veya encoder beslemesinde aşırı yüksek veya aşırı düşük akım algılandı",
+  "action_tr": "Pot beslemeleri ve encoder beslemelerinde aşırı düşük/yüksek akıma neden olabilecek pin (ZAPI->A10 A4 CURTIS 15 27), kablolama hatalarını kontrol et \n Akım anormalliğine neden olan gaz pedalı veya encoderse ilgili parçayı değiştir",
+  "title_en": "SENSOR SUPPLY XX",
+  "meaning_en": "Excessively high or low current was detected on the potentiometer or encoder supply.",
+  "action_en": "Check potentiometer and encoder supply pins (Zapi: A10, A4 / Curtis: 15, 27) and wiring for faults causing abnormal current.\nReplace the throttle pedal or encoder if it is causing the current abnormality.",
+  "source_tr": "Motor Sürücü (Bu hata yalnızca araç dururken gösterilir)",
+  "source_en": "Motor Controller (shown only while the vehicle is stationary)"
+ },
+ "81": {
+  "src": "Motor Sürücü (Bu hata yalnızca araç dururken gösterilir)",
+  "title_tr": "MOTOR AŞIRI YÜKSEK DEVİR HATASI",
+  "meaning_tr": "Motor hızı tanımlı azami hızı 100Hz kadar aştı hatası",
+  "action_tr": "Motor parametrelerini kontrol et, gerekirse düzelt \n Aracın rampa aşağıya aşırı hızlanmasına izin verme",
+  "title_en": "SPEED OVERHEAD",
+  "meaning_en": "Motor speed exceeded the configured maximum speed by approximately 100 Hz.",
+  "action_en": "Check and correct motor parameters if required.\nDo not allow the vehicle to overspeed downhill.",
+  "source_tr": "Motor Sürücü (Bu hata yalnızca araç dururken gösterilir)",
+  "source_en": "Motor Controller (shown only while the vehicle is stationary)"
+ },
  "66": {
   "src": "Motor Sürücü (Bu hata yalnızca araç dururken gösterilir)",
   "title_tr": "CANBUS HATASI",
@@ -1195,6 +1160,17 @@ const notes = {
   "title_en": "NO CAN MSG DISP",
   "meaning_en": "A CAN bus communication fault was detected between the motor controller and the display.",
   "action_en": "Check CAN bus connection pins and wiring (Zapi: A30, A31 / Curtis: 23, 35).\nIf the vehicle is configured for a digital power-mode display but the display is not installed, correct the controller settings.",
+  "source_tr": "Motor Sürücü (Bu hata yalnızca araç dururken gösterilir)",
+  "source_en": "Motor Controller (shown only while the vehicle is stationary)"
+ },
+ "3": {
+  "src": "Motor Sürücü (Bu hata yalnızca araç dururken gösterilir)",
+  "title_tr": "ENCODER OKUMA HATASI",
+  "meaning_tr": "Encoder sinyali düzgün okunmuyor.",
+  "action_tr": "Encoder faz kablolarında ve/veya beslemesinde sorun var. \n Encoder sürücü pinlerini (Zapi -> A9 A10 A20 A21 / Curtis -> 7 26 31 32) ve encoder soket pimlerini kontrol et ! \n Encoder beslemesi 5-12V arasında mı kontrol et \n Encoder faz kabloları ve pimleri kontrol et \n Encoder değiştir !",
+  "title_en": "SPEED FB.ERR.",
+  "meaning_en": "The encoder / speed feedback signal cannot be read correctly.",
+  "action_en": "Check the encoder phase wiring and encoder supply.\nCheck the controller pins (Zapi: A9, A10, A20, A21 / Curtis: 7, 26, 31, 32) and the encoder connector pins.\nVerify that the encoder supply is within 5–12 V.\nRepair the phase wiring or connector pins if damaged.\nReplace the encoder if the fault remains.",
   "source_tr": "Motor Sürücü (Bu hata yalnızca araç dururken gösterilir)",
   "source_en": "Motor Controller (shown only while the vehicle is stationary)"
  },
@@ -1217,6 +1193,50 @@ const notes = {
   "title_en": "ED SLIP MISMATCH",
   "meaning_en": "An ED slip mismatch condition was detected.",
   "action_en": "Verify the motor slip and related drive parameters. Reconfigure the controller if the fault remains active.",
+  "source_tr": "Motor Sürücü (Bu hata yalnızca araç dururken gösterilir)",
+  "source_en": "Motor Controller (shown only while the vehicle is stationary)"
+ },
+ "84": {
+  "src": "Motor Sürücü (Bu hata yalnızca araç dururken gösterilir)",
+  "title_tr": "ELEKTROMANYETİK FREN BOBİNİNDE KISA DEVRE ALGILANDI",
+  "meaning_tr": "ELEKTROMANYETİK fren bobin sürücüsü bobinde B- ye veya B+ ya kısa devre algıladı",
+  "action_tr": "Elektromanyetik fren bobin sürücü pinlerinde (ZAPI->A27 A28 CURTIS-> 5 13), kablolarında veya elektromanyetik fren bobininde b+ veya b- ye kısa devre yapan hasarı bul düzelt \n Elektromanyetik freni değiştir",
+  "title_en": "POS. EB. SHORT GND",
+  "meaning_en": "The electromagnetic brake coil driver detected a short to B- or B+ in the brake coil circuit.",
+  "action_en": "Find and repair any short to B+ or B- in the electromagnetic brake driver pins, wiring, or brake coil (Zapi: A27, A28 / Curtis: 5, 13).\nReplace the electromagnetic brake if required.",
+  "source_tr": "Motor Sürücü (Bu hata yalnızca araç dururken gösterilir)",
+  "source_en": "Motor Controller (shown only while the vehicle is stationary)"
+ },
+ "41": {
+  "src": "Motor Sürücü (Bu hata yalnızca araç dururken gösterilir)",
+  "title_tr": "HATALI BATARYA GERİLİMİ HATASI",
+  "meaning_tr": "Batarya gerilimi beklenenin aralığın dışında.",
+  "action_tr": "Batarya paketi geriliminin nominal gerilimin %70 - %120 arasında olduğundan emin ol. \n Gerekirse batarya paketini şarj et, değiştir!",
+  "title_en": "WRONG KEY VOLT.",
+  "meaning_en": "Battery voltage is outside the expected range.",
+  "action_en": "Verify that pack voltage is within 70–120% of the nominal controller voltage.\nCharge or replace the battery pack if required.",
+  "source_tr": "Motor Sürücü (Bu hata yalnızca araç dururken gösterilir)",
+  "source_en": "Motor Controller (shown only while the vehicle is stationary)"
+ },
+ "2": {
+  "src": "Motor Sürücü (Bu hata yalnızca araç dururken gösterilir)",
+  "title_tr": "ENCODER OĞRENİLİYOR",
+  "meaning_tr": "Encoder oto öğrenme sırasında oluşturulan geçici hata kodu.",
+  "action_tr": "Encoder oto öğrenme tamamlandığında otomatik silinir.",
+  "title_en": "ACQUIRING A.S. ",
+  "meaning_en": "Controller is acquiring data from the absolute feedback sensor.",
+  "action_en": "The alarm ends when the acquisition is done.",
+  "source_tr": "Motor Sürücü (Bu hata yalnızca araç dururken gösterilir)",
+  "source_en": "Motor Controller (shown only while the vehicle is stationary)"
+ },
+ "76": {
+  "src": "Motor Sürücü (Bu hata yalnızca araç dururken gösterilir)",
+  "title_tr": "COIL SHOR. MC",
+  "meaning_tr": "Ana kontaktör bobin sürücüsünde aşırı yük tespit edildi",
+  "action_tr": "Ana kontaktör bobinini kontrol et, uygun direnç aralığında olduğundan emin ol, değilse değiştir \n  Ana kontaktör bobin pini (ZAPI->A26 A3 VE KONTAK DÖNÜŞÜ), kablolarını kontrol et \n Sürücü değiştir",
+  "title_en": "COIL SHOR. MC",
+  "meaning_en": "An overload was detected in the main contactor coil driver.",
+  "action_en": "Check the main contactor coil and verify that its resistance is within the expected range; replace it if required.\nCheck the main contactor coil pins and wiring (Zapi: A26, A3 and key return).\nReplace the controller if the fault remains.",
   "source_tr": "Motor Sürücü (Bu hata yalnızca araç dururken gösterilir)",
   "source_en": "Motor Controller (shown only while the vehicle is stationary)"
  },
@@ -1308,6 +1328,17 @@ const notes = {
   "source_tr": "Motor Sürücü (Bu hata yalnızca araç dururken gösterilir)",
   "source_en": "Motor Controller (shown only while the vehicle is stationary)"
  },
+ "88": {
+  "src": "Motor Sürücü (Bu hata yalnızca araç dururken gösterilir)",
+  "title_tr": "B+ YÜKSEK GERİLİM HATASI",
+  "meaning_tr": "B+ gerilimi yüksüz durumda çok yüksek algılandı",
+  "action_tr": "Batarya paketi gerilimi sürücü parametreleri ile uyumlumu kontrol et, gerekirse değiştir",
+  "title_en": "VDC OFF SHORTED",
+  "meaning_en": "B+ voltage is detected as too high under no-load conditions.",
+  "action_en": "Check whether the battery pack voltage is compatible with the controller parameters; replace or correct the pack/controller configuration if required.",
+  "source_tr": "Motor Sürücü (Bu hata yalnızca araç dururken gösterilir)",
+  "source_en": "Motor Controller (shown only while the vehicle is stationary)"
+ },
  "98": {
   "src": "Motor Sürücü (Bu hata yalnızca araç dururken gösterilir)",
   "title_tr": "AKIM PROFİL AYARI HATASI",
@@ -1327,6 +1358,17 @@ const notes = {
   "title_en": "VDC LINK OVERV.",
   "meaning_en": "Excessively high voltage was detected at the B+ terminal (>72 V).",
   "action_en": "Verify that the battery connected to the controller has the correct voltage.",
+  "source_tr": "Motor Sürücü (Bu hata yalnızca araç dururken gösterilir)",
+  "source_en": "Motor Controller (shown only while the vehicle is stationary)"
+ },
+ "32": {
+  "src": "Motor Sürücü (Bu hata yalnızca araç dururken gösterilir)",
+  "title_tr": "ANA KONTAKTÖR DONANIM HATASI",
+  "meaning_tr": "ANA KONTAKTÖR VEYA POWER BRIDGE donanım hatalı.",
+  "action_tr": "Bu hata sürücü ZAPI A26 pinini süren iç donanımıyla ilişkilidir, sürücüyü değiştir.",
+  "title_en": "HW FAULT MC. XX",
+  "meaning_en": "The main contactor or power bridge hardware is faulty.",
+  "action_en": "This fault is related to the internal hardware that drives the Zapi A26 pin. Replace the controller.",
   "source_tr": "Motor Sürücü (Bu hata yalnızca araç dururken gösterilir)",
   "source_en": "Motor Controller (shown only while the vehicle is stationary)"
  },
@@ -1418,6 +1460,17 @@ const notes = {
   "source_tr": "Motor Sürücü (Bu hata yalnızca araç dururken gösterilir)",
   "source_en": "Motor Controller (shown only while the vehicle is stationary)"
  },
+ "9": {
+  "src": "Motor Sürücü (Bu hata yalnızca araç dururken gösterilir)",
+  "title_tr": "EVP SÜRÜCÜ HATASI",
+  "meaning_tr": " Oransal valf sürücüsünde hata algılandı  \n",
+  "action_tr": " Oransal valf bağlantisini (ZAPI A29), aradaki soket ve pimleri kontrol et \n Oransal valfi değiştir",
+  "title_en": "EVP COIL ERR",
+  "meaning_en": "A fault was detected in the proportional valve driver.",
+  "action_en": "Check the proportional valve connection (Zapi: A29), intermediate connectors, and pins.\nReplace the proportional valve if the wiring is correct.",
+  "source_tr": "Motor Sürücü (Bu hata yalnızca araç dururken gösterilir)",
+  "source_en": "Motor Controller (shown only while the vehicle is stationary)"
+ },
  "43": {
   "src": "Motor Sürücü (Bu hata yalnızca araç dururken gösterilir)",
   "title_tr": "ELEKTROMANYETİK FREN BOBİNİ AÇIK DEVRE",
@@ -1451,6 +1504,17 @@ const notes = {
   "source_tr": "Motor Sürücü (Bu hata yalnızca araç dururken gösterilir)",
   "source_en": "Motor Controller (shown only while the vehicle is stationary)"
  },
+ "20": {
+  "src": "Motor Sürücü (Bu hata yalnızca araç dururken gösterilir)",
+  "title_tr": "KONTAK ÇOK DÜŞÜK GERİLİM",
+  "meaning_tr": "Kontak girişi (ZAPI -> A3, CURTIS -> 1) gerilimi çok düşük.",
+  "action_tr": "Batarya gerilimi çok düşük ise bataryayı şarj et \n Kontak girişine bağlı başka donanımlar varsa, aşırı akım çeken donanımı çıkart \n Kontak girişine bağlı pim/kablo ve soketleri kontrol et",
+  "title_en": "VKEY OFF SHORTED",
+  "meaning_en": "The key-switch input voltage is too low (Zapi: A3 / Curtis: 1).",
+  "action_en": "Charge the battery if pack voltage is low.\nIf auxiliary devices are connected to the key input, disconnect the device drawing excessive current.\nInspect the key-input pins, wiring, and connectors.",
+  "source_tr": "Motor Sürücü (Bu hata yalnızca araç dururken gösterilir)",
+  "source_en": "Motor Controller (shown only while the vehicle is stationary)"
+ },
  "46": {
   "src": "Motor Sürücü (Bu hata yalnızca araç dururken gösterilir)",
   "title_tr": "PARK FRENİ",
@@ -1462,6 +1526,17 @@ const notes = {
   "source_tr": "Motor Sürücü (Bu hata yalnızca araç dururken gösterilir)",
   "source_en": "Motor Controller (shown only while the vehicle is stationary)"
  },
+ "15": {
+  "src": "Motor Sürücü (Bu hata yalnızca araç dururken gösterilir)",
+  "title_tr": "KOLTUK SENSÖRLERİ EŞLEŞMİYOR",
+  "meaning_tr": "Birden fazla motorlu uygulamada, koltuk sensörlerinin durumu farklı!",
+  "action_tr": "Koltuk sensörlerini ve sürücü bağlantılarını kontrol et (ZAPI A8)",
+  "title_en": "SEAT MISMATCH",
+  "meaning_en": "In a multi-motor application, the seat sensor states do not match.",
+  "action_en": "Check the seat sensors and controller connections (Zapi: A8).",
+  "source_tr": "Motor Sürücü (Bu hata yalnızca araç dururken gösterilir)",
+  "source_en": "Motor Controller (shown only while the vehicle is stationary)"
+ },
  "85": {
   "src": "Motor Sürücü (Bu hata yalnızca araç dururken gösterilir)",
   "title_tr": "VACC GAZ PEDAL KALİBRASYON HATASI",
@@ -1470,6 +1545,17 @@ const notes = {
   "title_en": "VACC OUT RANGE",
   "meaning_en": "The Zapi VACC throttle calibration is incorrect.",
   "action_en": "Repeat the VACC calibration.",
+  "source_tr": "Motor Sürücü (Bu hata yalnızca araç dururken gösterilir)",
+  "source_en": "Motor Controller (shown only while the vehicle is stationary)"
+ },
+ "51": {
+  "src": "Motor Sürücü (Bu hata yalnızca araç dururken gösterilir)",
+  "title_tr": "ŞARJ CİHAZI INTERLOCK AKTİF",
+  "meaning_tr": "Şarj interlock (şarjda yürüme koruması) aktif. Araç şarj cihazı fişe takılı olarak algılıyor ",
+  "action_tr": "Şarj cihazını çıkart \n Şarj interlock pini (DİKKAT -> Lithium lu araçlarda bu pin ZAPI'de B- ye, CURTIS'de B+ ya bağlanır) (ZAPI->A8, CURTIS->12) ve bağlantılarını kontrol et \n",
+  "title_en": "TILLER OPEN",
+  "meaning_en": "The charge interlock is active. The vehicle detects that the charger plug is connected.",
+  "action_en": "Disconnect the charger.\nCheck the charge interlock pin and wiring. Note: on lithium vehicles this pin is connected to B- on Zapi and to B+ on Curtis (Zapi: A8 / Curtis: 12).",
   "source_tr": "Motor Sürücü (Bu hata yalnızca araç dururken gösterilir)",
   "source_en": "Motor Controller (shown only while the vehicle is stationary)"
  },
@@ -1492,6 +1578,17 @@ const notes = {
   "title_en": "LC COIL OPEN",
   "meaning_en": "The main contactor coil is open-circuit.",
   "action_en": "If fitted, check controller pins for the main contactor coil (Zapi: A3, A26 / Curtis: 6, 13) and the related wiring.\nMeasure the main contactor coil resistance and replace the contactor if required.",
+  "source_tr": "Motor Sürücü (Bu hata yalnızca araç dururken gösterilir)",
+  "source_en": "Motor Controller (shown only while the vehicle is stationary)"
+ },
+ "21": {
+  "src": "Motor Sürücü (Bu hata yalnızca araç dururken gösterilir)",
+  "title_tr": "EV RÖLE SÜRÜCÜ HATASI",
+  "meaning_tr": "EV Sürücülerinde (ZAPI A25 A34 A35) hata algılandı.",
+  "action_tr": "EV sürücülerine bağlı donanımları, pinleri ve kabloları kontrol et, hatayı gider",
+  "title_en": "EV COIL FAULT",
+  "meaning_en": "A fault was detected in the EV coil/relay drivers (Zapi: A25, A34, A35).",
+  "action_en": "Check all devices connected to the EV drivers, including pins and wiring, and correct the fault.",
   "source_tr": "Motor Sürücü (Bu hata yalnızca araç dururken gösterilir)",
   "source_en": "Motor Controller (shown only while the vehicle is stationary)"
  },
@@ -1572,6 +1669,17 @@ const notes = {
   "source_tr": "Motor Sürücü (Bu hata yalnızca araç dururken gösterilir)",
   "source_en": "Motor Controller (shown only while the vehicle is stationary)"
  },
+ "24": {
+  "src": "Motor Sürücü (Bu hata yalnızca araç dururken gösterilir)",
+  "title_tr": "1Q MISMATCHED",
+  "meaning_tr": "Motor parametresi yanlış",
+  "action_tr": "Motor parametrelerini yeniden ayarla !",
+  "title_en": "1Q MISMATCHED",
+  "meaning_en": "The motor parameter setting is incorrect.",
+  "action_en": "Set the motor parameters correctly.",
+  "source_tr": "Motor Sürücü (Bu hata yalnızca araç dururken gösterilir)",
+  "source_en": "Motor Controller (shown only while the vehicle is stationary)"
+ },
  "42": {
   "src": "Motor Sürücü (Bu hata yalnızca araç dururken gösterilir)",
   "title_tr": "ELEKTROMANYETİK FREN SÜRÜCÜSÜ AÇIK DEVRE",
@@ -1591,6 +1699,17 @@ const notes = {
   "title_en": "NO CAN MSG. XX",
   "meaning_en": "A CAN bus communication fault was detected between the motor controller and the BMS.",
   "action_en": "Check CAN bus connection pins and wiring (Zapi: A30, A31 / Curtis: 23, 35).\nIf the vehicle is configured for a lithium battery but a lead-acid battery is installed, correct the controller settings.\nThis fault may appear while Zapi CanConsole is connected; that condition is normal.",
+  "source_tr": "Motor Sürücü (Bu hata yalnızca araç dururken gösterilir)",
+  "source_en": "Motor Controller (shown only while the vehicle is stationary)"
+ },
+ "61": {
+  "src": "Motor Sürücü (Bu hata yalnızca araç dururken gösterilir)",
+  "title_tr": "SÜRÜCÜ SOCAKLIK SENSÖRÜ HATASI",
+  "meaning_tr": "Sürücü sıcaklık sensörü hatası algılandı",
+  "action_tr": "Sürücüyü değiştir.",
+  "title_en": "THERMIC SENS. KO",
+  "meaning_en": "A controller temperature sensor fault was detected.",
+  "action_en": "Replace the controller.",
   "source_tr": "Motor Sürücü (Bu hata yalnızca araç dururken gösterilir)",
   "source_en": "Motor Controller (shown only while the vehicle is stationary)"
  },
@@ -2147,6 +2266,165 @@ const battery = {
   "action_en": "Do not replace components based on this LED combination alone. Recheck the LED pattern, verify that the latest service database is loaded, and contact engineering if this combination appears repeatedly."
  }
 };
+const bdiOutputs = [
+ "00001",
+ "00010",
+ "00013",
+ "00100",
+ "00103",
+ "00110",
+ "00113",
+ "00130",
+ "00300",
+ "00301",
+ "00303",
+ "00310",
+ "00313",
+ "00330",
+ "01000",
+ "01001",
+ "01003",
+ "01010",
+ "01013",
+ "01030",
+ "01100",
+ "01101",
+ "01103",
+ "01110",
+ "01113",
+ "01130",
+ "01300",
+ "01303",
+ "01310",
+ "01313",
+ "01330",
+ "03001",
+ "03003",
+ "03010",
+ "03013",
+ "03030",
+ "03100",
+ "03101",
+ "03103",
+ "03110",
+ "03113",
+ "03130",
+ "03300",
+ "03303",
+ "03310",
+ "03330",
+ "10000",
+ "10001",
+ "10003",
+ "10010",
+ "10013",
+ "10101",
+ "10103",
+ "10110",
+ "10113",
+ "10300",
+ "10301",
+ "10303",
+ "10310",
+ "10313",
+ "11000",
+ "11001",
+ "11003",
+ "11010",
+ "11013",
+ "11100",
+ "11103",
+ "11110",
+ "11111",
+ "11113",
+ "11114",
+ "11130",
+ "11140",
+ "11300",
+ "11303",
+ "11310",
+ "11330",
+ "11400",
+ "13000",
+ "13001",
+ "13003",
+ "13010",
+ "13013",
+ "13030",
+ "13100",
+ "13101",
+ "13103",
+ "13110",
+ "13113",
+ "13130",
+ "13300",
+ "13303",
+ "13310",
+ "13330",
+ "14000",
+ "20000",
+ "21000",
+ "21100",
+ "21110",
+ "21111",
+ "21114",
+ "21140",
+ "21400",
+ "22222",
+ "24000",
+ "30000",
+ "30001",
+ "30003",
+ "30010",
+ "30013",
+ "30030",
+ "30100",
+ "30101",
+ "30103",
+ "30110",
+ "30113",
+ "30130",
+ "30300",
+ "30303",
+ "30310",
+ "30313",
+ "30330",
+ "31000",
+ "31001",
+ "31003",
+ "31010",
+ "31013",
+ "31100",
+ "31101",
+ "31103",
+ "31110",
+ "31111",
+ "31113",
+ "31114",
+ "31130",
+ "31140",
+ "31303",
+ "31330",
+ "31400",
+ "33000",
+ "33001",
+ "33003",
+ "33010",
+ "33013",
+ "33030",
+ "33100",
+ "33101",
+ "33103",
+ "33113",
+ "33130",
+ "33303",
+ "33310",
+ "33330",
+ "33333",
+ "34000",
+ "40000",
+ "44444"
+];
 const specific={
  244:['Ana işlemci gözetmen uyarısı bildiriyor','Master reports a supervisor warning'],
  171:['Sensör öğreniliyor','Sensor acquisition in progress'],172:['Öğrenme iptal edildi','Acquisition aborted'],173:['Öğrenme tamamlandı','Acquisition complete'],
@@ -2177,16 +2455,17 @@ const specific={
 };
 
 const get=id=>document.getElementById(id);
-const lang=get('lang'), raw=get('codeInput'), can=get('zapi'), grid=get('ledGrid');
+const lang=get('lang'), raw=get('codeInput'), grid=get('ledGrid');
 const tr=(a,b)=>lang.value==='tr'?a:b;
 const field=(rec,key)=>rec[key+'_'+lang.value];
 const selects=[];
+const supported=new Set(bdiOutputs);
 const weights=[1,3,9,27,81];
 const alarms={};
 for(const [id,[name,n]] of Object.entries(master)){
  if(n) (alarms[n]??=[]).push(id);
 }
-const names=()=>tr(['Kapalı','Sabit','Yavaş','Hızlı','Çok yavaş'],['Off','Solid','Slow','Fast','Very slow']);
+const names=()=>tr(['Kapalı','Sürekli açık','Yavaş','Hızlı','Çok yavaş'],['Off','Solid','Slow','Fast','Very slow']);
 function buildUI(){
  const last=selects.map(s=>s.value);
  grid.replaceChildren();
@@ -2196,21 +2475,19 @@ function buildUI(){
   btn.textContent=tr(btn.dataset.original,['Zapi schematic','Curtis schematic','Neos schematic','SGMS Lithium V2.xx','SGMS BDI schematic','SG lithium conversion','Mastiff M conversion','CAN IDs','Curtis alarms','Neos controller info','Hide schematic'][i]||btn.dataset.original);
  });
  document.querySelector('.title').textContent=tr('Mastiff CANbus BDI tanı kılavuzu','Mastiff CANbus BDI diagnostics');
- document.querySelector('.sub').textContent=tr('Zapi ana işlemci ve BMS V2 · Açılış animasyonundan sonra soldan sağa okuyun.','Zapi master and BMS V2 · Read left to right after startup.');
  get('legend').textContent=tr('Hata yanıp sönmesi hızlıdır (0,2 sn). Yavaş 0,8 sn, çok yavaş 1,6 sn. Süreler bir tam çevrim içindir.','Fault LEDs blink fast (0.2 s). Slow takes 0.8 s and very slow takes 1.6 s per full cycle.');
- document.querySelector('[for=codeInput]').textContent=tr('Ham LED kodu (BMS için 162 + kod)','Raw LED code (BMS = 162 + code)');
- document.querySelector('[for=zapi]').textContent=tr('Veya Zapi ana işlemci kodu (ondalık)','Or Zapi master byte (decimal)');
+ document.querySelector('[for=codeInput]').textContent=tr('LED kodu','LED code');
  get('decodeBtn').textContent=tr('Göster','Decode');
  get('kMeaning').textContent=tr('Anlam','Meaning');
- get('kAction').textContent=tr('Kontrol','Next check');
+ get('kAction').textContent=tr('Ne yapılmalı?','Service action');
  for(let i=0;i<5;i++){
   const wrap=document.createElement('div'), label=document.createElement('label');
   label.className='ledLabelRow';label.htmlFor='lamp'+i;
   const dot=document.createElement('span');dot.className='ledDot';
   label.append(dot,(i+1)+' · '+tr(['Kırmızı','Sarı','Sarı','Yeşil','Yeşil'],['Red','Yellow','Yellow','Green','Green'])[i]);
   const s=document.createElement('select');s.id=label.htmlFor;
-  for(let j of [0,1,3,2,4])s.add(new Option(names()[j],j));
-  s.value=last[i]??'0';s.onchange=()=>{can.value=raw.value='';decodeAndRender()};
+  for(let j of [0,1,4,2,3])s.add(new Option(names()[j],j));
+  s.value=last[i]??'0';s.onchange=()=>{decodeAndRender(true)};
   selects[i]=s;wrap.append(label,s);grid.append(wrap);
  }
 }
@@ -2224,31 +2501,36 @@ function lamps(d){
 }
 function pattern(n){return weights.map(w=>'013'[Math.floor(n/w)%3]).join('')}
 function show(kind,source,code,title,meaning,action,detail){
+ get('resultCard').hidden=false;
  const status=get('pillStatus');status.textContent=kind;status.className='pill '+(source==='BMS'||source==='Zapi'?'bad':'unk');
  get('pillSource').textContent=source;get('outCode').textContent=code;
  get('outTitle').textContent=title;get('outMeaning').textContent=meaning;
- get('outAction').textContent=action;get('outRaw').textContent=detail;
+ const valid=text=>!!text&&/[a-zA-Z0-9çğıöşüÇĞİÖŞÜ]/.test(text);
+ get('outTitle').hidden=!valid(title);
+ get('kMeaning').hidden=get('outMeaning').hidden=!valid(meaning);
+ get('kAction').hidden=get('outAction').hidden=!valid(action);
+ get('outAction').textContent=valid(action)?action:'';get('outRaw').textContent=detail;
 }
-function decodeAndRender(){
- const z=can.value!==''||can.validity.badInput;
- const input=z?can:raw;
- const verify=tr('Yanıp sönme hızını ve LED sırasını kontrol edin.','Verify blink speed and LED order.');
- const check=tr('Araç dururken 0x588 yanıtında 0x1003:01 için 6. baytı (sıfırdan sayarak) kontrol edin.','At standstill, confirm the Zapi byte at offset 6 in the 0x588 reply for 0x1003:01.');
- if(!input.validity.valid)return show(tr('Geçersiz giriş','Invalid entry'),'BDI','—',input.placeholder,tr('Aralık içinde bir tam sayı girin.','Enter a whole number in range.'),verify,'');
- const id=String(Number(can.value)), entry=master[id];
- if(z&&!entry?.[1]){
-  const bypass=['79','162'].includes(id);
-  lamps('00000');
-  return show(tr('Özel LED kodu yok','No dedicated pattern'),'Zapi','CAN '+id,entry?.[0]??(id==='0'?tr('Hata yok','No active alarm'):tr('Ana listede yok','Outside master list')),
-   id==='0'||bypass?tr('Diğer gösterge durumları geçerlidir.','Other display states apply.'):tr('Önceki LED durumu korunabilir.','The previous LED state may remain visible.'),check,tr('LED önizlemesi yok','LED preview unavailable'));
+function decodeAndRender(fromLamps=false){
+ const typed=!fromLamps&&raw.value!=='';
+ const invalid=!fromLamps&&!raw.validity.valid;
+ const d=typed&&!invalid?pattern(Number(raw.value)):selects.map(s=>s.value).join('');
+ if(invalid||!supported.has(d)){
+  if(fromLamps)raw.value='';
+  if(typed||invalid)selects.forEach(s=>s.value='0');
+  grid.querySelectorAll('.ledDot').forEach(dot=>{dot.className='ledDot';dot.style.background='#000'});
+  raw.placeholder='—';
+  if(!typed&&!invalid&&d==='00000'){show('','','','','','','');get('resultCard').hidden=true;return;}
+  return unknown('');
  }
- if(z||raw.value!=='')lamps(pattern(z?entry[1]:Number(raw.value)));
- const d=selects.map(s=>s.value).join('');lamps(d);
+ lamps(d);
  const n=/[24]/.test(d)?null:[...d].reduce((a,v,i)=>a+weights[i]*(v==='3'?2:Number(v)),0);
- const detail=[...d].map(v=>names()[v]).join(' · ')+(n===null?'':'  |  LED '+n);
+ if(fromLamps)raw.value=n??'';
+ raw.placeholder=n===null?'—':'0–242';
+ const detail=[...d].map(v=>names()[v]).join(' · ');
  const state=tr('Gösterge durumu','Display state');
  const special={'22222':tr('CAN bağlantısı kesildi','CAN disconnected'),'33333':tr('Acil durum modu','Emergency mode'),'44444':tr('Uyku geri sayımı','Sleep countdown')};
- if(special[d])return show(state,'BDI','—',special[d],tr('Beş LED birlikte yanıp söner.','All five LEDs blink together.'),verify,detail);
+ if(special[d])return show(state,'BDI','—',special[d],'','',detail);
  const states=(normal[d]||[]).map(([charging,limit,lo,hi])=>
   [charging?tr('Şarj','Charging'):tr('Deşarj','Discharging'),'SOC '+lo+'–'+hi+'%',
   [tr('Güç sınırı yok','No power limit'),tr('Güç sınırlı','Power limited'),tr('Kritik güç sınırı','Critical power limit')][limit]].join(' · '));
@@ -2257,31 +2539,35 @@ function decodeAndRender(){
   const b=n-162,rec=battery[b];
   const reserved=[8,9,12,13,38,39,40,46,47,48].includes(b);
   const title={1:tr('Ön şarj tamamlanmadı','Precharge incomplete'),2:tr('Ana kontaktör sürücüsü kısa devre','Main contactor driver short'),3:tr('Ana kontaktör gerilim düşümü yüksek','Excessive main contactor voltage drop'),4:tr('Isıtıcı arızası','Heater fault'),7:tr('SMBus bağlantısı kesildi','SMBus disconnected'),33:tr('STOF sıcaklık koruması','STOF temperature protection')}[b];
-  const hint=tr('0x38C mesajında son baytı kontrol edin.','Check the last byte of 0x38C.');
-  return show(reserved?tr('Ayrılmış','Reserved'):tr('Batarya hatası','Battery fault'),'BMS','BMS '+b,
-   reserved?tr('BMS V2 için ayrılmış','Reserved in BMS V2'):title||field(rec,'title'),
-   b===48?tr('BDI, 48 ve üstündeki değerleri 48 olarak gösterir.','BDI clamps all values of 48 or higher to 48.'):reserved||title?hint:field(rec,'meaning'),
-   reserved||title?tr('BMS tanı kaydını doğrulayın.','Verify the BMS fault log.'):field(rec,'action'),detail);
+  if(reserved)return unknown('');
+  return show(tr('Batarya hatası','Battery fault'),'BMS','BMS '+b,
+   title||field(rec,'title'),title?'':field(rec,'meaning'),
+   [4,7,33].includes(b)?'':field(rec,'action'),detail);
  }
  if(alarms[n]){
-  const ids=z?[id]:alarms[n], note=notes[n], extra=[];
-  if(n===15&&ids.includes('242'))extra.push(tr('242 için kılavuz s.127 kod 21 verir. Bu BDI kod 15 gösterir.','For 242 the manual lists 21 on p. 127. This BDI displays 15.'));
-  if(!z&&states.length)extra.push(label+'\n'+states.join('\n'));
+  const ids=alarms[n], note=notes[n], extra=[];
+  if(states.length)extra.push(label+'\n'+states.join('\n'));
   if(ids.every(k=>specific[k]))extra.push(ids.map(k=>k+' · '+tr(...specific[k])).join('\n'));
-  else if(note)extra.push(field(note,'meaning'));
-  if(!extra.length)extra.push(tr('Zapi ana işlemci alarmı. BDI bu alarmı araç dururken gösterir.','Zapi master alarm. The BDI displays it at standstill.'));
-  return show(!z&&(states.length||ids.length>1)?tr('Birden fazla olasılık','Multiple possibilities'):tr('Sürücü alarmı','Inverter alarm'),'Zapi','LED '+n,
+  else if(note&&ids.length===1)extra.push(field(note,'meaning'));
+  const scope={2:171,3:168,15:222,30:207,31:206,32:203,41:170,65:65,72:141,76:223,78:151,80:154,81:175,82:152,84:164};
+  const action=note&&n!==51?field(note,'action'):'';
+  const prefix=scope[n]?'CAN '+scope[n]:ids.length>1||states.length?'LED '+n:'';
+  const service=action&&/[a-zA-ZçğıöşüÇĞİÖŞÜ]/.test(action)?(prefix?prefix+' · ':'')+action:'';
+  return show((states.length||ids.length>1)?tr('Birden fazla olasılık','Multiple possibilities'):tr('Sürücü alarmı','Inverter alarm'),'Zapi','LED '+n,
    ids.map(k=>'CAN '+k+' · '+master[k][0]).join('\n'),extra.join('\n\n'),
-   note&&!specific[ids[0]]&&(z||!states.length)?field(note,'action'):check,detail);
+   service,detail);
  }
- if(states.length)return show(state,'BDI','—',label,states.join('\n'),verify,detail);
- if(n===100)return show(tr('DALA genel hata','DALA fallback'),'DALA','LED 100',tr('Eşleştirilmemiş DALA hatası','Unmapped DALA fault'),tr('Zapi eşleşmesi yok.','No Zapi assignment.'),'0x38D · byte[4] = 4 · byte[5] = DALA',detail);
- return show(tr('Eşleşme yok','No match'),'BDI','—',n===0?tr('Tüm LED’ler kapalı','All LEDs off'):tr('Atanmamış gösterge','Unassigned indication'),
- tr('Bu kombinasyon etkin bir Zapi veya BMS hatasını doğrulamaz.','This combination does not establish an active Zapi or BMS fault.'),verify,detail);
+ if(states.length)return show(state,'BDI','—',label,states.join('\n'),'',detail);
+ if(n===100)return show(tr('Sürücü alarmı','Inverter alarm'),'DALA','LED 100',tr('DALA genel arıza','DALA general fault'),'','',detail);
+ return unknown(detail);
 }
-for(const [a,b] of [[raw,can],[can,raw]])a.oninput=()=>{b.value='';decodeAndRender()};
+function unknown(detail){
+ return show(tr('Kayıt yok','No match'),'BDI','',tr('Girilen hata kodu kayıtlı değil.','No entry for this fault code.'),'','',detail);
+}
+raw.oninput=()=>{if(!raw.value&&!raw.validity.badInput)lamps('00000');decodeAndRender()};
 lang.onchange=()=>{buildUI();decodeAndRender()};
-get('decodeBtn').onclick=decodeAndRender;
+get('decodeBtn').onclick=()=>decodeAndRender();
+
 
     const btnShowZapi = document.getElementById("btnShowZapi");
     const btnShowCurtis = document.getElementById("btnShowCurtis");
@@ -2357,7 +2643,6 @@ function showSchematic(kind) {
       const link = document.createElement("a");
       link.href = "MAAVOA_DETAYLI.pdf";
       link.download = "MAAVOA_DETAYLI.pdf";
-      if(location.protocol==='file:')link.href=new URL(link.download,'https://mastiffelectricvehicles.github.io/DiagnosisToolThingy/').href;
       document.body.appendChild(link);
       link.click();
       document.body.removeChild(link);
@@ -2366,7 +2651,6 @@ function showSchematic(kind) {
       const link = document.createElement("a");
       link.href = "Toyota_Neos_Info.pdf";
       link.download = "Toyota_Neos_Info.pdf";
-      if(location.protocol==='file:')link.href=new URL(link.download,'https://mastiffelectricvehicles.github.io/DiagnosisToolThingy/').href;
       document.body.appendChild(link);
       link.click();
       document.body.removeChild(link);
