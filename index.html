@@ -38,7 +38,6 @@
     }
     .btn:active { transform: translateY(1px); }
     .muted { color: var(--muted); font-size: 13px; }
-    .resultCode { font-size: 28px; font-weight: 800; margin: 6px 0 2px; }
     .pill { display:inline-block; padding: 4px 10px; border-radius: 999px; font-size: 12px; margin-right: 6px; border: 1px solid rgba(255,255,255,.14); color: var(--muted); }
     .pill.ok { color: #b6f0c2; border-color: rgba(182,240,194,.25); }
     .pill.unk { color: var(--warn); border-color: rgba(255,204,102,.25); }
@@ -121,16 +120,15 @@
 select option{background:#15202e;color:#eef6ff}
 .grid{grid-template-columns:repeat(5,minmax(0,1fr))}
 .grid select{padding:9px 4px;font-size:13px}
-#outTitle{color:#fff;font-weight:600;white-space:pre-line}
+#outTitle{color:var(--text);font-size:15px;font-weight:600;line-height:1.55;white-space:pre-line;margin-top:10px}
 #resultCard{overflow-wrap:anywhere}
-#outCode{font-size:26px}
 .v{white-space:pre-line}
 #legend{margin-top:12px;line-height:1.55}
 @media(max-width:750px){.grid{grid-template-columns:1fr}.grid>div{display:grid;grid-template-columns:1fr 1.5fr;align-items:center}.hdr>div{width:100%}}
 
     .hdr{align-items:center;margin:6px 0 16px}
     .brand{display:flex;align-items:center;gap:14px}
-    .brand img{width:64px;height:62px;background:white;border-radius:15px;object-fit:contain}
+    .brandMark{width:64px;height:62px;flex-shrink:0}
     .title{font-size:clamp(20px,3vw,27px);line-height:1.2;letter-spacing:-.6px;margin:0}
     .hdr .language{min-width:125px}
     .instrument{position:relative;background:radial-gradient(ellipse at center,#394453,#1d2732 65%,#151d26);border:1px solid #303a47;border-radius:10px;margin-bottom:16px;padding:12px 0}
@@ -149,14 +147,24 @@ select option{background:#15202e;color:#eef6ff}
     .legal strong{color:#e0e8f4}
     .legal p{margin:4px 0 10px}
     .legal a{color:#8ec5ff;margin-right:18px;text-decoration:underline;text-underline-offset:3px}
-    @media(max-width:620px){.hdr .language{display:flex;align-items:center;justify-content:space-between}.language select{width:135px}.language label{margin:0}.panel{width:98%}.instrument{padding:5px 0}.brand img{width:48px;height:47px}.wrap{padding:12px}}
+    @media(max-width:620px){.hdr .language{display:flex;align-items:center;justify-content:space-between}.language select{width:135px}.language label{margin:0}.panel{width:98%}.instrument{padding:5px 0}.brandMark{width:48px;height:47px}.wrap{padding:12px}}
 </style>
 </head>
 
 <body>
   <div class="wrap">
     <div class="hdr">
-      <div class="brand"><img src="mastiff.png" alt="Mastiff"><h1 class="title">Mastiff Hata Tanı Klavuzu</h1></div>
+      <div class="brand">
+        <svg class="brandMark" viewBox="25 4 356 354" aria-hidden="true">
+          <defs>
+            <clipPath id="shield">
+              <path d="M31 84 C96 -15 310 -15 375 84 Q333 242 203 352 Q73 242 31 84Z"/>
+            </clipPath>
+          </defs>
+          <image href="mastiff.png" width="411" height="396" clip-path="url(#shield)"/>
+        </svg>
+        <h1 class="title">Mastiff Hata Tanı Klavuzu</h1>
+      </div>
       <div class="language">
         <label for="lang">Language</label>
         <select id="lang">
@@ -187,13 +195,8 @@ select option{background:#15202e;color:#eef6ff}
     </div>
 
     <div class="card" id="resultCard" aria-live="polite">
-      <div>
-        <span class="pill" id="pillStatus">Status</span>
-        <span class="pill" id="pillSource">Source</span>
-      </div>
-
-      <div class="resultCode" id="outCode">0</div>
-      <div class="muted" id="outTitle">No error</div>
+      <span class="pill" id="pillStatus"></span>
+      <div id="outTitle"></div>
 
       <div class="k" id="kMeaning">Anlam</div>
       <div class="v" id="outMeaning">-</div>
@@ -1928,19 +1931,19 @@ const battery = {
  },
  "31": {
   "title_tr": "Kalıcı hata · AFE iletişimi kesildi",
-  "title_en": "AFE communication fault, battery sealed!",
+  "title_en": "AFEC: AFE communication fault, battery sealed!",
   "action_tr": "Bataryayı kullanmayın veya şarj etmeyin. Hücre izleme devresinin (AFE) beslemesini ve haberleşme bağlantılarını batarya servisine kontrol ettirin.",
   "action_en": "Do not use or charge the pack. Check AFE power, communication lines, isolation components, harness/PCB connections, and BMS logs. Review permanent-fault status before reuse."
  },
  "32": {
   "title_tr": "Kalıcı hata · Düşük akımda hücre dengesizliği",
-  "title_en": "Low-load charge imbalance detected, battery sealed!",
+  "title_en": "VIMR: Low-load charge imbalance detected, battery sealed!",
   "action_tr": "Bataryayı kullanmayın veya şarj etmeyin. Düşük akımdaki hücre gerilim farkını kaydedin. Ölçüm kablolarını ve dengeleme devresini servise kontrol ettirin.",
   "action_en": "Do not use or charge the pack. Check cell-voltage spread, sense wiring, balancing hardware, charger behavior at low load, and permanent-fault logs before reuse."
  },
  "33": {
   "title_tr": "Kalıcı hata · FET sıcaklığı yüksek",
-  "title_en": "Permanent fault · FET overtemperature",
+  "title_en": "STOF: FET overtemperature, permanent fault",
   "action_tr": "Bataryayı kullanmayın veya şarj etmeyin. FET sıcaklığını ve arıza anındaki akımı kaydedin. Güç katını, soğutmayı ve sıcaklık sensörünü servise kontrol ettirin.",
   "action_en": "Do not use or charge the pack. Do not operate the pack. Inspect FETs, heat path, current load, temperature sensor reading, and permanent-fault logs before any service decision."
  },
@@ -2250,10 +2253,12 @@ function lamps(d){
  syncLamps();
 }
 function pattern(n){return weights.map(w=>'013'[Math.floor(n/w)%3]).join('')}
-function show(kind,source,code,title,meaning,action,detail){
+function show(kind,title,meaning,action,detail,fault=false){
  get('resultCard').hidden=false;
- const status=get('pillStatus');status.textContent=kind;status.className='pill '+(source==='BMS'||source==='Zapi'?'bad':'unk');
- get('pillSource').textContent=source;get('outCode').textContent=code;
+ const status=get('pillStatus');
+ status.textContent=kind;
+ status.className='pill '+(fault?'bad':'unk');
+ get('outTitle').lang=fault?'en':lang.value;
  get('outTitle').textContent=title;get('outMeaning').textContent=meaning;
  const valid=text=>!!text&&/[a-zA-Z0-9çğıöşüÇĞİÖŞÜ]/.test(text);
  get('outTitle').hidden=!valid(title);
@@ -2270,7 +2275,7 @@ function decodeAndRender(fromLamps=false){
  if(invalid||!supported.has(d)){
   if(fromLamps)raw.value='';
   raw.placeholder='—';
-  if(!typed&&!invalid&&d==='00000'){show('','','','','','','');get('resultCard').hidden=true;return;}
+  if(!typed&&!invalid&&d==='00000'){show('','','','','');get('resultCard').hidden=true;return;}
   return unknown('');
  }
  const n=/[24]/.test(d)?null:[...d].reduce((a,v,i)=>a+weights[i]*(v==='3'?2:Number(v)),0);
@@ -2279,7 +2284,7 @@ function decodeAndRender(fromLamps=false){
  const detail=[...d].map(v=>names()[v]).join(' · ');
  const state=tr('Gösterge durumu','Display state');
  const special={'22222':tr('CAN bağlantısı kesildi','CAN disconnected'),'33333':tr('Acil durum modu','Emergency mode'),'44444':tr('Uyku geri sayımı','Sleep countdown')};
- if(special[d])return show(state,'BDI','—',special[d],'','',detail);
+ if(special[d])return show(state,special[d],'','',detail);
  const states=(normal[d]||[]).map(([charging,limit,lo,hi])=>
   [charging?tr('Şarj','Charging'):tr('Deşarj','Discharging'),'SOC '+lo+'–'+hi+'%',
   [tr('Güç sınırı yok','No power limit'),tr('Güç sınırlı','Power limited'),tr('Kritik güç sınırı','Critical power limit')][limit]].join(' · '));
@@ -2287,8 +2292,8 @@ function decodeAndRender(fromLamps=false){
  if(n>=163&&n<=210){
   const b=n-162,rec=battery[b];
   if(!rec)return unknown('');
-  return show(tr('Batarya hatası','Battery fault'),'BMS','BMS '+b,
-   field(rec,'title'),'',field(rec,'action'),detail);
+  return show(tr('Batarya hatası','Battery fault'),'BMS '+b+' · '+rec.title_en,
+   tr(rec.title_tr,''),field(rec,'action'),detail,true);
  }
  if(alarms[n]){
   const ids=alarms[n], note=notes[n], extra=[];
@@ -2299,16 +2304,16 @@ function decodeAndRender(fromLamps=false){
   const action=note&&n!==51?field(note,'action'):'';
   const prefix=scope[n]?'CAN '+scope[n]:ids.length>1||states.length?'LED '+n:'';
   const service=action&&/[a-zA-ZçğıöşüÇĞİÖŞÜ]/.test(action)?(prefix?prefix+' · ':'')+action:'';
-  return show((states.length||ids.length>1)?tr('Birden fazla olasılık','Multiple possibilities'):tr('Sürücü alarmı','Inverter alarm'),'Zapi','LED '+n,
+  return show((states.length||ids.length>1)?tr('Birden fazla olasılık','Multiple possibilities'):tr('Sürücü alarmı','Inverter alarm'),
    ids.map(k=>'CAN '+k+' · '+master[k][0]).join('\n'),extra.join('\n\n'),
-   service,detail);
+   service,detail,true);
  }
- if(states.length)return show(state,'BDI','—',label,states.join('\n'),'',detail);
- if(n===100)return show(tr('Sürücü alarmı','Inverter alarm'),'DALA','LED 100',tr('DALA genel arıza','DALA general fault'),'','',detail);
+ if(states.length)return show(state,label,states.join('\n'),'',detail);
+ if(n===100)return show(tr('Sürücü alarmı','Inverter alarm'),'Unmapped inverter fault',tr('Eşleştirilmemiş sürücü arızası',''),'',detail,true);
  return unknown(detail);
 }
 function unknown(detail){
- return show(tr('Kayıt yok','No match'),'BDI','',tr('Girilen hata kodu kayıtlı değil.','No entry for this fault code.'),'','',detail);
+ return show(tr('Kayıt yok','No match'),tr('Girilen hata kodu kayıtlı değil.','No entry for this fault code.'),'','',detail);
 }
 raw.oninput=()=>{if(!raw.value&&!raw.validity.badInput)lamps('00000');decodeAndRender()};
 lang.onchange=()=>{buildUI();decodeAndRender()};
