@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width,initial-scale=1" />
-  <title>Mastiff LED Error Decoder</title>
+  <title>Mastiff Hata Tanı Klavuzu</title><link rel="icon" href="mastiff.png">
   <style>
     :root { --bg:#0b0f14; --card:#111826; --text:#e6eef8; --muted:#9fb0c3; --accent:#4da3ff; --warn:#ffcc66; --bad:#ff6b6b; }
     * { box-sizing: border-box; font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif; }
@@ -127,17 +127,39 @@ select option{background:#15202e;color:#eef6ff}
 .v{white-space:pre-line}
 #legend{margin-top:12px;line-height:1.55}
 @media(max-width:750px){.grid{grid-template-columns:1fr}.grid>div{display:grid;grid-template-columns:1fr 1.5fr;align-items:center}.hdr>div{width:100%}}
+
+    .hdr{align-items:center;margin:6px 0 16px}
+    .brand{display:flex;align-items:center;gap:14px}
+    .brand img{width:64px;height:62px;background:white;border-radius:15px;object-fit:contain}
+    .title{font-size:clamp(20px,3vw,27px);line-height:1.2;letter-spacing:-.6px;margin:0}
+    .hdr .language{min-width:125px}
+    .instrument{position:relative;background:radial-gradient(ellipse at center,#394453,#1d2732 65%,#151d26);border:1px solid #303a47;border-radius:10px;margin-bottom:16px;padding:12px 0}
+    .panel{position:relative;width:min(78%,420px);margin:auto;filter:drop-shadow(0 8px 8px #0007)}
+    .panel img{width:100%;height:auto;display:block}
+    .lens{position:absolute;transform:translate(-50%,-50%);border-radius:50%;width:5.35%;aspect-ratio:1;background:radial-gradient(circle at 34% 30%,#51555a,#212428 45%,#08090c 82%);box-shadow:0 0 0 1px #08090c}
+    .lens:after{content:'';position:absolute;inset:1%;border-radius:inherit;background:radial-gradient(circle at 30% 28%,white,var(--lamp) 36%,#0007 120%),var(--lamp);opacity:0}
+    .lens.on:after{opacity:1;box-shadow:0 0 9px var(--lamp)}
+    @keyframes pulse{0%{opacity:1}50%,100%{opacity:0}}
+    .lens.fastblink:after,.ledDot.fastblink{animation:pulse .2s steps(1,end) infinite}
+    .lens.blink:after,.ledDot.blink{animation:pulse .8s steps(1,end) infinite}
+    .lens.very:after,.ledDot.very{animation:pulse 1.6s steps(1,end) infinite}
+    .paused .lens.on:after,.paused .ledDot.on{animation:none}
+    #pause{position:absolute;right:10px;bottom:10px;background:#0b111a;padding:6px 10px;width:auto;font-size:12px}
+    #schematicCard .btn{background:#1b2b3c;color:#b9daff;border:1px solid #30445a;font-weight:550}
+    #schematicCard .btn:hover{background:#243e59}
+    .legal{font-size:13px;line-height:1.55;color:#aab8ca;margin-top:22px}
+    .legal strong{color:#e0e8f4}
+    .legal p{margin:4px 0 10px}
+    .legal a{color:#8ec5ff;margin-right:18px;text-decoration:underline;text-underline-offset:3px}
+    @media(max-width:620px){.hdr .language{display:flex;align-items:center;justify-content:space-between}.language select{width:135px}.language label{margin:0}.panel{width:98%}.instrument{padding:5px 0 32px}.brand img{width:48px;height:47px}#pause{bottom:4px;right:6px}.wrap{padding:12px}}
 </style>
 </head>
 
 <body>
   <div class="wrap">
     <div class="hdr">
-      <div>
-        <div class="title">Mastiff Canbus BDI Arıza Kod Klavuzu</div>
-        
-      </div>
-      <div style="min-width:220px">
+      <div class="brand"><img src="mastiff.png" alt="Mastiff"><h1 class="title">Mastiff Hata Tanı Klavuzu</h1></div>
+      <div class="language">
         <label for="lang">Language</label>
         <select id="lang">
           <option value="tr" selected>Turkish</option>
@@ -147,6 +169,16 @@ select option{background:#15202e;color:#eef6ff}
     </div>
 
     <div class="card">
+      <div class="instrument">
+        <div class="panel"><img src="bdi.png" width="575" height="283" alt="Mastiff Energy BDI">
+        <span class="lens" style="left:28.5217%;top:39.2226%;--lamp:#ff2525"></span>
+<span class="lens" style="left:38.9565%;top:35.3357%;--lamp:#ffdb00"></span>
+<span class="lens" style="left:49.9130%;top:33.2155%;--lamp:#ffdb00"></span>
+<span class="lens" style="left:60.6957%;top:35.3357%;--lamp:#23ed57"></span>
+<span class="lens" style="left:71.3043%;top:39.2226%;--lamp:#23ed57"></span>
+</div>
+        <button id="pause" type="button" aria-pressed="false"></button>
+      </div>
       <div class="grid" id="ledGrid"></div>
 
       <div class="small" id="legend"></div>
@@ -227,6 +259,10 @@ select option{background:#15202e;color:#eef6ff}
     </div>
 
 
+    <aside class="legal"><strong id="legalHeading"></strong><p id="legalText"></p>
+      <a href="https://www.sgms.com.tr/" target="_blank" rel="noopener noreferrer">www.sgms.com.tr</a>
+      <a href="https://www.mastiffEV.com/" target="_blank" rel="noopener noreferrer">www.mastiffEV.com</a>
+    </aside>
     <div class="footer">
       Version 1.1 Tasarım : <span id="gandalfTrigger" style="cursor:pointer">Gandalf The Grey</span> ve Yeğeni Spiderman
     </div>
@@ -1738,532 +1774,232 @@ const notes = {
 };
 const battery = {
  "1": {
-  "src": "Batarya Paketi",
-  "title_tr": "Precharge başarısız",
-  "meaning_tr": "----",
-  "action_tr": "----",
-  "title_en": "Precharge failed",
-  "meaning_en": "The BMS precharge sequence failed; the DC-link voltage did not rise as expected before contactor closure.",
-  "action_en": "Check the precharge resistor, precharge relay/driver, main contactor circuit, pack output wiring, load-side short circuits, and BMS precharge logs.",
-  "source_tr": "Batarya Paketi",
-  "source_en": "Battery Pack"
+  "title_tr": "Ön şarj tamamlanmadı",
+  "title_en": "Precharge incomplete",
+  "action_tr": "BMS kaydında ön şarj sırasında çıkış geriliminin yükselip yükselmediğine bakın. Servise ön şarj direncini, röleyi ve yük tarafında kısa devre olasılığını kontrol ettirin.",
+  "action_en": "Check the precharge resistor, precharge relay/driver, main contactor circuit, pack output wiring, load-side short circuits, and BMS precharge logs."
  },
  "2": {
-  "src": "Batarya Paketi",
-  "title_tr": "Kontaktör sürücüsü hatası",
-  "meaning_tr": "----",
-  "action_tr": "----",
-  "title_en": "Contactor driver fault",
-  "meaning_en": "The BMS detected a fault in the contactor driver circuit.",
-  "action_en": "Check the contactor coil, driver output, coil supply, flyback path, fuse, wiring, and connector pins. Replace the faulty contactor or driver hardware if required.",
-  "source_tr": "Batarya Paketi",
-  "source_en": "Battery Pack"
+  "title_tr": "Ana kontaktör sürücüsünde kısa devre",
+  "title_en": "Main contactor driver short",
+  "action_tr": "Ana kontaktör bobinini, bobin kablolarını ve sürücü çıkışını kısa devre açısından servise kontrol ettirin.",
+  "action_en": "Check the contactor coil, driver output, coil supply, flyback path, fuse, wiring, and connector pins. Replace the faulty contactor or driver hardware if required."
  },
  "3": {
-  "src": "Batarya Paketi",
-  "title_tr": "Kontaktör kontaklarında hasar algılandı!",
-  "meaning_tr": "----",
-  "action_tr": "----",
-  "title_en": "Contactor contacts damage detected!",
-  "meaning_en": "The BMS detected damaged, welded, or abnormal contactor power contacts.",
-  "action_en": "Inspect the main contactor power contacts and voltage feedback. Replace the contactor if contact welding or contact damage is confirmed.",
-  "source_tr": "Batarya Paketi",
-  "source_en": "Battery Pack"
+  "title_tr": "Ana kontaktörde yüksek gerilim düşümü",
+  "title_en": "Excessive main contactor voltage drop",
+  "action_tr": "Arıza anındaki akım ve gerilim düşümü kayıtlarını karşılaştırın. Kontaktör kontaklarını ve güç bağlantılarını servise kontrol ettirin.",
+  "action_en": "Have a technician compare the contactor voltage drop with the current at the time of the fault and inspect the contacts and power connections."
  },
  "4": {
-  "src": "Batarya Paketi",
-  "title_tr": "İstci sürücüsü hatası",
-  "meaning_tr": "----",
-  "action_tr": "----",
-  "title_en": "Power switch driver fault",
-  "meaning_en": "The BMS detected a fault in the power-switch driver circuit.",
-  "action_en": "Check the related power-switch driver output, gate/coil supply, wiring, load, and diagnostic feedback. Repair the circuit before clearing the fault.",
-  "source_tr": "Batarya Paketi",
-  "source_en": "Battery Pack"
+  "title_tr": "Isıtıcı sürücüsü arızası",
+  "title_en": "Heater driver fault",
+  "action_tr": "Isıtıcı çıkışındaki arıza kaydını inceleyin. Isıtıcı devresini, soketini ve sürücü çıkışını aşırı yük veya kısa devre açısından servise kontrol ettirin.",
+  "action_en": "Review the heater fault log. Have the heater circuit, connectors and driver checked for overload or a short."
  },
  "5": {
-  "src": "Batarya Paketi",
-  "title_tr": "Aux röle sürücüsü hatası",
-  "meaning_tr": "----",
-  "action_tr": "----",
+  "title_tr": "Yardımcı röle sürücüsü arızası",
   "title_en": "Aux relay driver fault",
-  "meaning_en": "The BMS detected a fault in the auxiliary relay driver circuit.",
-  "action_en": "Check the auxiliary relay coil, driver output, supply voltage, fuse, wiring, and connector pins. Replace the relay or driver hardware if required.",
-  "source_tr": "Batarya Paketi",
-  "source_en": "Battery Pack"
+  "action_tr": "Yardımcı röle bobinini, sigortasını, beslemesini ve soketlerini servise kontrol ettirin.",
+  "action_en": "Check the auxiliary relay coil, driver output, supply voltage, fuse, wiring, and connector pins. Replace the relay or driver hardware if required."
  },
  "6": {
-  "src": "Batarya Paketi",
-  "title_tr": "Canbus Hatası",
-  "meaning_tr": "----",
-  "action_tr": "----",
+  "title_tr": "BMS CAN hattı devre dışı",
   "title_en": "CAN bus fault",
-  "meaning_en": "The BMS detected a CAN bus communication fault.",
-  "action_en": "Check CAN-H/CAN-L wiring, connector pins, termination resistance, node power, baud-rate compatibility, and BMS/controller CAN logs.",
-  "source_tr": "Batarya Paketi",
-  "source_en": "Battery Pack"
+  "action_tr": "CAN kayıtlarında iletişimin ne zaman kesildiğini belirleyin. Hat hızını, CAN-H ve CAN-L bağlantılarını ve sonlandırma dirençlerini servise kontrol ettirin.",
+  "action_en": "Check CAN-H/CAN-L wiring, connector pins, termination resistance, node power, baud-rate compatibility, and BMS/controller CAN logs."
  },
  "7": {
-  "src": "Batarya Paketi",
-  "title_tr": "2. işlemci iletişim hatası",
-  "meaning_tr": "----",
-  "action_tr": "----",
-  "title_en": "2nd processor communication fault",
-  "meaning_en": "The BMS detected a communication fault with the secondary processor.",
-  "action_en": "Cycle power and check internal processor communication diagnostics. If the fault repeats, inspect the BMS hardware or replace the BMS logic board.",
-  "source_tr": "Batarya Paketi",
-  "source_en": "Battery Pack"
- },
- "8": {
-  "src": "Batarya Paketi",
-  "title_tr": "Kontak girişi hatası",
-  "meaning_tr": "----",
-  "action_tr": "----",
-  "title_en": "Ignition input fault",
-  "meaning_en": "The BMS detected an ignition/key input fault.",
-  "action_en": "Check the ignition input voltage, fuse, wiring, connector pins, pull-up/pull-down circuit, and BMS input configuration.",
-  "source_tr": "Batarya Paketi",
-  "source_en": "Battery Pack"
- },
- "9": {
-  "src": "Batarya Paketi",
-  "title_tr": "Şarj cihazı uyandırma girişi hatası",
-  "meaning_tr": "----",
-  "action_tr": "----",
-  "title_en": "Charger wake-up input fault",
-  "meaning_en": "The BMS detected a charger wake-up input fault.",
-  "action_en": "Check the charger wake-up signal, charger connector, wake-up wiring, input voltage level, and BMS charger-interface settings.",
-  "source_tr": "Batarya Paketi",
-  "source_en": "Battery Pack"
+  "title_tr": "BMS içinde SMBus iletişimi kesildi",
+  "title_en": "Internal SMBus communication lost",
+  "action_tr": "BMS tanı kayıtlarında SMBus okuma hatalarını inceleyin. Hata sürüyorsa iç haberleşme hattını yetkili batarya servisine kontrol ettirin.",
+  "action_en": "Review SMBus read errors in the BMS logs. Have battery service personnel check the internal communication link if the fault persists."
  },
  "10": {
-  "src": "Batarya Paketi",
-  "title_tr": "Cell imbalans hatası",
-  "meaning_tr": "----",
-  "action_tr": "----",
+  "title_tr": "Hücre gerilimleri dengesiz",
   "title_en": "Cell imbalance fault",
-  "meaning_en": "The BMS detected excessive cell imbalance.",
-  "action_en": "Check individual cell voltages, balance wiring, sense connector pins, cell group condition, and balancing operation. Balance or repair the pack before returning it to service.",
-  "source_tr": "Batarya Paketi",
-  "source_en": "Battery Pack"
+  "action_tr": "BMS ekranında en düşük ve en yüksek gerilimli hücre gruplarını belirleyin. Gerilim algılama bağlantılarını ve dengeleme devresini servise kontrol ettirin.",
+  "action_en": "Check individual cell voltages, balance wiring, sense connector pins, cell group condition, and balancing operation. Balance or repair the pack before returning it to service."
  },
  "11": {
-  "src": "Batarya Paketi",
-  "title_tr": "Kasa izolasyon hatası",
-  "meaning_tr": "----",
-  "action_tr": "----",
+  "title_tr": "Batarya ile şasi arasında izolasyon hatası",
   "title_en": "Pack insulation fault",
-  "meaning_en": "The BMS detected an insulation fault between the pack and chassis/enclosure.",
-  "action_en": "Inspect pack insulation, HV wiring, terminals, moisture contamination, charger connection, and chassis leakage paths. Do not operate the vehicle until insulation is verified safe.",
-  "source_tr": "Batarya Paketi",
-  "source_en": "Battery Pack"
- },
- "12": {
-  "src": "Batarya Paketi",
-  "title_tr": "Internal hardware hatası",
-  "meaning_tr": "----",
-  "action_tr": "----",
-  "title_en": "Internal hardware fault",
-  "meaning_en": "The BMS detected an internal hardware fault.",
-  "action_en": "Check BMS supply voltage and diagnostic logs. If the fault repeats after power cycling, replace or service the BMS hardware.",
-  "source_tr": "Batarya Paketi",
-  "source_en": "Battery Pack"
- },
- "13": {
-  "src": "Batarya Paketi",
-  "title_tr": "Internal software trap hatası",
-  "meaning_tr": "----",
-  "action_tr": "----",
-  "title_en": "Internal software trap fault",
-  "meaning_en": "The BMS detected an internal software trap fault.",
-  "action_en": "Record the BMS log, cycle power, and verify firmware/configuration integrity. If the fault repeats, reload approved firmware or replace the BMS logic board.",
-  "source_tr": "Batarya Paketi",
-  "source_en": "Battery Pack"
+  "action_tr": "Aracı kullanmayın veya şarj etmeyin. Yetkili servise batarya, güç kabloları ve şarj bağlantılarında izolasyon ve nem kontrolü yaptırın.",
+  "action_en": "Inspect pack insulation, HV wiring, terminals, moisture contamination, charger connection, and chassis leakage paths. Do not operate the vehicle until insulation is verified safe."
  },
  "14": {
-  "src": "Batarya Paketi",
-  "title_tr": "Çok düşük SOC hatası",
-  "meaning_tr": "----",
-  "action_tr": "----",
+  "title_tr": "Batarya doluluk seviyesi çok düşük",
   "title_en": "Very low SOC fault",
-  "meaning_en": "The BMS detected a critically low state of charge.",
-  "action_en": "Stop discharge, charge the battery with an approved charger, and verify cell voltages before returning the pack to service.",
-  "source_tr": "Batarya Paketi",
-  "source_en": "Battery Pack"
+  "action_tr": "Deşarjı durdurun. BMS şarja izin veriyorsa onaylı şarj cihazını kullanın. Doluluk artmıyorsa hücre gerilim kayıtlarını servise iletin.",
+  "action_en": "Stop discharge, charge the battery with an approved charger, and verify cell voltages before returning the pack to service."
  },
  "15": {
-  "src": "Batarya Paketi",
-  "title_tr": "UTD, aşırı düşük sıcaklıkta deşarj hatası",
-  "meaning_tr": "----",
-  "action_tr": "----",
+  "title_tr": "Deşarj için batarya sıcaklığı çok düşük",
   "title_en": "UTD: discharge at too low temperature",
-  "meaning_en": "The BMS blocked or faulted discharge because temperature is below the allowed discharge limit.",
-  "action_en": "Warm the battery to the permitted operating range and check temperature sensor readings before enabling discharge.",
-  "source_tr": "Batarya Paketi",
-  "source_en": "Battery Pack"
+  "action_tr": "Batarya izin verilen çalışma sıcaklığına dönene kadar aracı kullanmayın. Sensör değerlerini ortam sıcaklığıyla karşılaştırın.",
+  "action_en": "Warm the battery to the permitted operating range and check temperature sensor readings before enabling discharge."
  },
  "16": {
-  "src": "Batarya Paketi",
-  "title_tr": "OTD, aşırı yüksek sıcaklıkta deşarj hatası",
-  "meaning_tr": "----",
-  "action_tr": "----",
+  "title_tr": "Deşarj sırasında batarya aşırı sıcak",
   "title_en": "OTD: discharge at too high temperature",
-  "meaning_en": "The BMS blocked or faulted discharge because temperature is above the allowed discharge limit.",
-  "action_en": "Reduce load and allow the battery to cool. Check cooling, busbar/cell temperatures, and temperature sensor readings before enabling discharge.",
-  "source_tr": "Batarya Paketi",
-  "source_en": "Battery Pack"
+  "action_tr": "Aracı güvenli şekilde durdurun. Bataryanın soğumasını bekleyin. Hücre sıcaklıklarını ve soğutma sistemini servise kontrol ettirin.",
+  "action_en": "Reduce load and allow the battery to cool. Check cooling, busbar/cell temperatures, and temperature sensor readings before enabling discharge."
  },
  "17": {
-  "src": "Batarya Paketi",
-  "title_tr": "UTC, aşırı düşük sıcaklıkta şarj hatası",
-  "meaning_tr": "----",
-  "action_tr": "----",
+  "title_tr": "Şarj için batarya sıcaklığı çok düşük",
   "title_en": "UTC: charge at too low temperature",
-  "meaning_en": "The BMS blocked or faulted charge because temperature is below the allowed charge limit.",
-  "action_en": "Warm the battery to the permitted charging range and verify temperature sensor readings before charging.",
-  "source_tr": "Batarya Paketi",
-  "source_en": "Battery Pack"
+  "action_tr": "Şarjı durdurun. Batarya izin verilen şarj sıcaklığına dönmeden ve BMS izin vermeden şarjı başlatmayın.",
+  "action_en": "Warm the battery to the permitted charging range and verify temperature sensor readings before charging."
  },
  "18": {
-  "src": "Batarya Paketi",
-  "title_tr": "OTC, aşırı yüksek sıcaklıkta şarj hatası",
-  "meaning_tr": "----",
-  "action_tr": "----",
+  "title_tr": "Şarj sırasında batarya aşırı sıcak",
   "title_en": "OTC: charge at too high temperature",
-  "meaning_en": "The BMS blocked or faulted charge because temperature is above the allowed charge limit.",
-  "action_en": "Stop charging and allow the battery to cool. Check charger current, cooling, and temperature sensor readings before charging again.",
-  "source_tr": "Batarya Paketi",
-  "source_en": "Battery Pack"
+  "action_tr": "Şarjı durdurun. Batarya soğuduktan sonra sıcaklık kayıtlarını, soğutmayı ve şarj akımını servise kontrol ettirin.",
+  "action_en": "Stop charging and allow the battery to cool. Check charger current, cooling, and temperature sensor readings before charging again."
  },
  "19": {
-  "src": "Batarya Paketi",
-  "title_tr": "ASCD, kısa devre algılandı hatası",
-  "meaning_tr": "----",
-  "action_tr": "----",
+  "title_tr": "Batarya çıkışında kısa devre",
   "title_en": "ASCD: short circuit detected",
-  "meaning_en": "The BMS detected an automatic short-circuit condition.",
-  "action_en": "Disconnect the load/charger and inspect pack output wiring, controller input, contactors, fuses, and busbars for short circuits before resetting the fault.",
-  "source_tr": "Batarya Paketi",
-  "source_en": "Battery Pack"
+  "action_tr": "Aracı kullanmayın veya şarj etmeyin. Arızayı sıfırlamadan çıkış kablolarını, kontaktörleri, sigortaları ve sürücü girişini yetkili servise kontrol ettirin.",
+  "action_en": "Stop using or charging the vehicle. Have qualified service personnel check the output wiring, controller input, contactors, fuses and busbars for shorts before any reset."
  },
  "20": {
-  "src": "Batarya Paketi",
-  "title_tr": "AOLD, aşırı yük algılandı hatası",
-  "meaning_tr": "----",
-  "action_tr": "----",
+  "title_tr": "Deşarj sırasında aşırı yük",
   "title_en": "AOLD: overload detected",
-  "meaning_en": "The BMS detected an overload condition.",
-  "action_en": "Reduce vehicle/load demand and check discharge current, current sensor calibration, contactors, cables, and BMS current-limit settings.",
-  "source_tr": "Batarya Paketi",
-  "source_en": "Battery Pack"
+  "action_tr": "Yükü azaltın. Arıza anındaki deşarj akımını BMS akım sınırıyla karşılaştırın. Tekrarlarsa akım sensörünü ve güç bağlantılarını servise kontrol ettirin.",
+  "action_en": "Reduce vehicle/load demand and check discharge current, current sensor calibration, contactors, cables, and BMS current-limit settings."
  },
  "21": {
-  "src": "Batarya Paketi",
-  "title_tr": "OCD, deşarjda yüksek akım algılandı hatası",
-  "meaning_tr": "----",
-  "action_tr": "----",
+  "title_tr": "Deşarj akımı yüksek",
   "title_en": "OCD: high current detected during discharge",
-  "meaning_en": "The BMS detected excessive discharge current.",
-  "action_en": "Reduce traction/load current immediately. Check controller current demand, pack current sensor reading, wiring, and discharge-current protection settings.",
-  "source_tr": "Batarya Paketi",
-  "source_en": "Battery Pack"
+  "action_tr": "Aracı güvenli şekilde durdurun. Sürücünün akım talebini, BMS akım ölçümünü ve izin verilen deşarj akımını karşılaştırın.",
+  "action_en": "Reduce traction/load current immediately. Check controller current demand, pack current sensor reading, wiring, and discharge-current protection settings."
  },
  "22": {
-  "src": "Batarya Paketi",
-  "title_tr": "OCC, şarjda yüksek akım algılandı hatası",
-  "meaning_tr": "----",
-  "action_tr": "----",
+  "title_tr": "Şarj akımı yüksek",
   "title_en": "OCC: high current detected during charge",
-  "meaning_en": "The BMS detected excessive charge current.",
-  "action_en": "Stop or reduce charging current. Check charger configuration, CAN current command, current sensor reading, and charge-current protection settings.",
-  "source_tr": "Batarya Paketi",
-  "source_en": "Battery Pack"
+  "action_tr": "Şarjı durdurun. BMS tarafından izin verilen akımı, CAN üzerinden gönderilen akım komutunu ve ölçülen şarj akımını karşılaştırın.",
+  "action_en": "Stop or reduce charging current. Check charger configuration, CAN current command, current sensor reading, and charge-current protection settings."
  },
  "23": {
-  "src": "Batarya Paketi",
-  "title_tr": "CUV, hücre düşük gerilim hatası",
-  "meaning_tr": "----",
-  "action_tr": "----",
+  "title_tr": "Hücre gerilimi düşük",
   "title_en": "CUV: cell undervoltage",
-  "meaning_en": "The BMS detected cell undervoltage.",
-  "action_en": "Stop discharging and charge the pack. Check the low cell group, sense wiring, cell balance condition, and cell health.",
-  "source_tr": "Batarya Paketi",
-  "source_en": "Battery Pack"
+  "action_tr": "Deşarjı durdurun. En düşük gerilimli hücre grubunu belirleyin. BMS şarja izin vermiyorsa şarjı zorlamayın ve servise başvurun.",
+  "action_en": "Stop discharging. Identify the lowest cell group. If the BMS inhibits charging, do not override it. Contact battery service."
  },
  "24": {
-  "src": "Batarya Paketi",
-  "title_tr": "COV, hücre yüksek gerilim hatası",
-  "meaning_tr": "----",
-  "action_tr": "----",
+  "title_tr": "Hücre gerilimi yüksek",
   "title_en": "COV: cell overvoltage",
-  "meaning_en": "The BMS detected cell overvoltage.",
-  "action_en": "Stop charging. Check charger voltage/current control, the high cell group, sense wiring, balance function, and cell health.",
-  "source_tr": "Batarya Paketi",
-  "source_en": "Battery Pack"
+  "action_tr": "Şarjı durdurun. En yüksek hücre gerilimini ve şarj cihazı çıkışını kaydedin. Dengeleme ve gerilim algılama devrelerini servise kontrol ettirin.",
+  "action_en": "Stop charging. Check charger voltage/current control, the high cell group, sense wiring, balance function, and cell health."
  },
  "25": {
-  "src": "Batarya Paketi",
-  "title_tr": "OC, kapasite üstü şarj algılandı hatası",
-  "meaning_tr": "----",
-  "action_tr": "----",
+  "title_tr": "Şarj kapasitesi sınırı aşıldı",
   "title_en": "OC: over-capacity charge detected",
-  "meaning_en": "The BMS detected charge above the allowed capacity limit.",
-  "action_en": "Stop charging and verify SOC/capacity calibration, charger settings, current measurement, and BMS charge termination configuration.",
-  "source_tr": "Batarya Paketi",
-  "source_en": "Battery Pack"
+  "action_tr": "Şarjı durdurun. Kapasite ve doluluk hesabını, akım ölçümünü ve şarj sonlandırma ayarlarını servise kontrol ettirin.",
+  "action_en": "Stop charging and verify SOC/capacity calibration, charger settings, current measurement, and BMS charge termination configuration."
  },
  "26": {
-  "src": "Batarya Paketi",
-  "title_tr": "OTBB, aşırı yüksek batarya terminali hatası",
-  "meaning_tr": "----",
-  "action_tr": "----",
+  "title_tr": "Batarya terminali aşırı sıcak",
   "title_en": "OTBB: battery terminal overtemperature",
-  "meaning_en": "The BMS detected excessive temperature at the battery terminal/busbar area.",
-  "action_en": "Reduce current and allow the terminal area to cool. Inspect terminal torque, busbar/contact resistance, sensor placement, and cooling.",
-  "source_tr": "Batarya Paketi",
-  "source_en": "Battery Pack"
+  "action_tr": "Şarjı ve deşarjı durdurun. Sıcak bağlantılara dokunmayın. Terminal bağlantısını, temas direncini ve sıcaklık sensörünü servise kontrol ettirin.",
+  "action_en": "Stop charging and discharging. Do not touch hot connections. Have a technician check the terminal connection, contact resistance and sensor."
  },
  "27": {
-  "src": "Batarya Paketi",
-  "title_tr": "SOT, aşırı yüksek sıcaklık algılandı, batarya mühürlendi !",
-  "meaning_tr": "----",
-  "action_tr": "----",
+  "title_tr": "Kalıcı hata · Hücre sıcaklığı yüksek",
   "title_en": "SOT: overtemperature detected, battery sealed!",
-  "meaning_en": "The BMS detected a severe overtemperature condition and sealed/permanently latched the battery fault.",
-  "action_en": "Do not operate the pack. Inspect thermal damage, temperature logs, sensors, busbars, cells, and BMS permanent-fault status before any service decision.",
-  "source_tr": "Batarya Paketi",
-  "source_en": "Battery Pack"
+  "action_tr": "Bataryayı kullanmayın veya şarj etmeyin. En yüksek hücre sıcaklığını ve arıza zamanını kaydedin. Sensörleri, hücreleri ve ısıl hasar olasılığını servise kontrol ettirin.",
+  "action_en": "Do not use or charge the pack. Do not operate the pack. Inspect thermal damage, temperature logs, sensors, busbars, cells, and BMS permanent-fault status before any service decision."
  },
  "28": {
-  "src": "Batarya Paketi",
-  "title_tr": "TS3 sensör hatası, batarya mühürlendi !",
-  "meaning_tr": "----",
-  "action_tr": "----",
+  "title_tr": "Kalıcı hata · TS3 sıcaklık sensörü",
   "title_en": "TS3 sensor fault, battery sealed!",
-  "meaning_en": "The BMS detected a TS3 temperature-sensor fault and sealed/permanently latched the battery fault.",
-  "action_en": "Check the TS3 sensor, harness, connector pins, pull-up circuit, and sensor calibration. Review BMS permanent-fault status before reuse.",
-  "source_tr": "Batarya Paketi",
-  "source_en": "Battery Pack"
+  "action_tr": "Bataryayı kullanmayın veya şarj etmeyin. TS3 okumasını diğer sıcaklıklarla karşılaştırın. TS3 sensörünü, kablosunu ve soketini servise kontrol ettirin.",
+  "action_en": "Do not use or charge the pack. Check the TS3 sensor, harness, connector pins, pull-up circuit, and sensor calibration. Review BMS permanent-fault status before reuse."
  },
  "29": {
-  "src": "Batarya Paketi",
-  "title_tr": "TS2 sensör hatası, batarya mühürlendi !",
-  "meaning_tr": "----",
-  "action_tr": "----",
+  "title_tr": "Kalıcı hata · TS2 sıcaklık sensörü",
   "title_en": "TS2 sensor fault, battery sealed!",
-  "meaning_en": "The BMS detected a TS2 temperature-sensor fault and sealed/permanently latched the battery fault.",
-  "action_en": "Check the TS2 sensor, harness, connector pins, pull-up circuit, and sensor calibration. Review BMS permanent-fault status before reuse.",
-  "source_tr": "Batarya Paketi",
-  "source_en": "Battery Pack"
+  "action_tr": "Bataryayı kullanmayın veya şarj etmeyin. TS2 okumasını diğer sıcaklıklarla karşılaştırın. TS2 sensörünü, kablosunu ve soketini servise kontrol ettirin.",
+  "action_en": "Do not use or charge the pack. Check the TS2 sensor, harness, connector pins, pull-up circuit, and sensor calibration. Review BMS permanent-fault status before reuse."
  },
  "30": {
-  "src": "Batarya Paketi",
-  "title_tr": "TS1 sensör hatası, batarya mühürlendi !",
-  "meaning_tr": "----",
-  "action_tr": "----",
+  "title_tr": "Kalıcı hata · TS1 sıcaklık sensörü",
   "title_en": "TS1 sensor fault, battery sealed!",
-  "meaning_en": "The BMS detected a TS1 temperature-sensor fault and sealed/permanently latched the battery fault.",
-  "action_en": "Check the TS1 sensor, harness, connector pins, pull-up circuit, and sensor calibration. Review BMS permanent-fault status before reuse.",
-  "source_tr": "Batarya Paketi",
-  "source_en": "Battery Pack"
+  "action_tr": "Bataryayı kullanmayın veya şarj etmeyin. TS1 okumasını diğer sıcaklıklarla karşılaştırın. TS1 sensörünü, kablosunu ve soketini servise kontrol ettirin.",
+  "action_en": "Do not use or charge the pack. Check the TS1 sensor, harness, connector pins, pull-up circuit, and sensor calibration. Review BMS permanent-fault status before reuse."
  },
  "31": {
-  "src": "Batarya Paketi",
-  "title_tr": "AFE iletişim hatası, batarya mühürlendi !",
-  "meaning_tr": "----",
-  "action_tr": "----",
+  "title_tr": "Kalıcı hata · AFE iletişimi kesildi",
   "title_en": "AFE communication fault, battery sealed!",
-  "meaning_en": "The BMS detected an AFE communication fault and sealed/permanently latched the battery fault.",
-  "action_en": "Check AFE power, communication lines, isolation components, harness/PCB connections, and BMS logs. Review permanent-fault status before reuse.",
-  "source_tr": "Batarya Paketi",
-  "source_en": "Battery Pack"
+  "action_tr": "Bataryayı kullanmayın veya şarj etmeyin. Hücre izleme devresinin (AFE) beslemesini ve haberleşme bağlantılarını batarya servisine kontrol ettirin.",
+  "action_en": "Do not use or charge the pack. Check AFE power, communication lines, isolation components, harness/PCB connections, and BMS logs. Review permanent-fault status before reuse."
  },
  "32": {
-  "src": "Batarya Paketi",
-  "title_tr": "Düşük yükte şarj imbalansı algılandı, batarya mühürlendi!",
-  "meaning_tr": "----",
-  "action_tr": "----",
+  "title_tr": "Kalıcı hata · Düşük akımda hücre dengesizliği",
   "title_en": "Low-load charge imbalance detected, battery sealed!",
-  "meaning_en": "The BMS detected low-load charge imbalance and sealed/permanently latched the battery fault.",
-  "action_en": "Check cell-voltage spread, sense wiring, balancing hardware, charger behavior at low load, and permanent-fault logs before reuse.",
-  "source_tr": "Batarya Paketi",
-  "source_en": "Battery Pack"
+  "action_tr": "Bataryayı kullanmayın veya şarj etmeyin. Düşük akımdaki hücre gerilim farkını kaydedin. Ölçüm kablolarını ve dengeleme devresini servise kontrol ettirin.",
+  "action_en": "Do not use or charge the pack. Check cell-voltage spread, sense wiring, balancing hardware, charger behavior at low load, and permanent-fault logs before reuse."
  },
  "33": {
-  "src": "Batarya Paketi",
-  "title_tr": "SOT, aşırı yüksek sıcaklık algılandı, batarya mühürlendi ! (FET)",
-  "meaning_tr": "----",
-  "action_tr": "----",
-  "title_en": "SOT: overtemperature detected, battery sealed! (FET)",
-  "meaning_en": "The BMS detected a severe FET overtemperature condition and sealed/permanently latched the battery fault.",
-  "action_en": "Do not operate the pack. Inspect FETs, heat path, current load, temperature sensor reading, and permanent-fault logs before any service decision.",
-  "source_tr": "Batarya Paketi",
-  "source_en": "Battery Pack"
+  "title_tr": "Kalıcı hata · FET sıcaklığı yüksek",
+  "title_en": "Permanent fault · FET overtemperature",
+  "action_tr": "Bataryayı kullanmayın veya şarj etmeyin. FET sıcaklığını ve arıza anındaki akımı kaydedin. Güç katını, soğutmayı ve sıcaklık sensörünü servise kontrol ettirin.",
+  "action_en": "Do not use or charge the pack. Do not operate the pack. Inspect FETs, heat path, current load, temperature sensor reading, and permanent-fault logs before any service decision."
  },
  "34": {
-  "src": "Batarya Paketi",
-  "title_tr": "SOCD, aşırı yüksek akım algılandı, batarya mühürlendi !",
-  "meaning_tr": "----",
-  "action_tr": "----",
+  "title_tr": "Kalıcı hata · Deşarj akımı çok yüksek",
   "title_en": "SOCD: overcurrent detected, battery sealed!",
-  "meaning_en": "The BMS detected severe discharge overcurrent and sealed/permanently latched the battery fault.",
-  "action_en": "Inspect the load/controller, current sensor, contactors, fuses, busbars, and short-circuit/overcurrent logs before reuse.",
-  "source_tr": "Batarya Paketi",
-  "source_en": "Battery Pack"
+  "action_tr": "Bataryayı kullanmayın veya şarj etmeyin. Deşarj akımı kaydını servise iletin. Sürücüyü, akım sensörünü ve güç hattını aşırı yük veya kısa devre açısından kontrol ettirin.",
+  "action_en": "Do not use or charge the pack. Inspect the load/controller, current sensor, contactors, fuses, busbars, and short-circuit/overcurrent logs before reuse."
  },
  "35": {
-  "src": "Batarya Paketi",
-  "title_tr": "SOCC, aşırı yüksek akım algılandı batarya mühürlendi !",
-  "meaning_tr": "----",
-  "action_tr": "----",
+  "title_tr": "Kalıcı hata · Şarj akımı çok yüksek",
   "title_en": "SOCC: overcurrent detected, battery sealed!",
-  "meaning_en": "The BMS detected severe charge overcurrent and sealed/permanently latched the battery fault.",
-  "action_en": "Inspect charger configuration, CAN charge-current command, current sensor, contactors, fuses, and overcurrent logs before reuse.",
-  "source_tr": "Batarya Paketi",
-  "source_en": "Battery Pack"
+  "action_tr": "Bataryayı kullanmayın veya şarj etmeyin. Şarj akımı kaydını ve CAN akım komutunu servise iletin. Şarj cihazını ve akım ölçümünü kontrol ettirin.",
+  "action_en": "Do not use or charge the pack. Inspect charger configuration, CAN charge-current command, current sensor, contactors, fuses, and overcurrent logs before reuse."
  },
  "36": {
-  "src": "Batarya Paketi",
-  "title_tr": "SCOV, aşırı yüksek hücre gerilimi algılandı, batarya mühürlendi!",
-  "meaning_tr": "----",
-  "action_tr": "----",
+  "title_tr": "Kalıcı hata · Hücre gerilimi çok yüksek",
   "title_en": "SCOV: cell overvoltage detected, battery sealed!",
-  "meaning_en": "The BMS detected severe cell overvoltage and sealed/permanently latched the battery fault.",
-  "action_en": "Stop charging and inspect charger regulation, high cell group, sense wiring, balancing function, and permanent-fault logs before reuse.",
-  "source_tr": "Batarya Paketi",
-  "source_en": "Battery Pack"
+  "action_tr": "Bataryayı kullanmayın veya şarj etmeyin. En yüksek gerilimli hücre grubunu kaydedin. Şarj cihazının gerilim kontrolünü, hücre ölçümünü ve dengeleme devresini servise kontrol ettirin.",
+  "action_en": "Do not use or charge the pack. Stop charging and inspect charger regulation, high cell group, sense wiring, balancing function, and permanent-fault logs before reuse."
  },
  "37": {
-  "src": "Batarya Paketi",
-  "title_tr": "SCUV, aşırı düşük hücre gerilimi algılandı, batarya mühürlendi!",
-  "meaning_tr": "----",
-  "action_tr": "----",
+  "title_tr": "Kalıcı hata · Hücre gerilimi çok düşük",
   "title_en": "SCUV: cell undervoltage detected, battery sealed!",
-  "meaning_en": "The BMS detected severe cell undervoltage and sealed/permanently latched the battery fault.",
-  "action_en": "Do not continue discharging. Inspect the low cell group, sense wiring, pack history, and permanent-fault logs before reuse.",
-  "source_tr": "Batarya Paketi",
-  "source_en": "Battery Pack"
- },
- "38": {
-  "src": "Batarya Paketi",
-  "title_tr": "Reserved",
-  "meaning_tr": "----",
-  "action_tr": "----",
-  "title_en": "Reserved",
-  "meaning_en": "This BMS fault slot is reserved and has no assigned service meaning in the current list.",
-  "action_en": "Read the BMS diagnostic log or firmware documentation to confirm whether this reserved code is used in this build.",
-  "source_tr": "Batarya Paketi",
-  "source_en": "Battery Pack"
- },
- "39": {
-  "src": "Batarya Paketi",
-  "title_tr": "Reserved",
-  "meaning_tr": "----",
-  "action_tr": "----",
-  "title_en": "Reserved",
-  "meaning_en": "This BMS fault slot is reserved and has no assigned service meaning in the current list.",
-  "action_en": "Read the BMS diagnostic log or firmware documentation to confirm whether this reserved code is used in this build.",
-  "source_tr": "Batarya Paketi",
-  "source_en": "Battery Pack"
- },
- "40": {
-  "src": "Batarya Paketi",
-  "title_tr": "Reserved",
-  "meaning_tr": "----",
-  "action_tr": "----",
-  "title_en": "Reserved",
-  "meaning_en": "This BMS fault slot is reserved and has no assigned service meaning in the current list.",
-  "action_en": "Read the BMS diagnostic log or firmware documentation to confirm whether this reserved code is used in this build.",
-  "source_tr": "Batarya Paketi",
-  "source_en": "Battery Pack"
+  "action_tr": "Bataryayı kullanmayın veya şarj etmeyin. En düşük gerilimli hücre grubunu ve deşarj geçmişini servise iletin. Hücre durumunu ve gerilim ölçüm bağlantılarını kontrol ettirin.",
+  "action_en": "Do not use or charge the pack. Do not continue discharging. Inspect the low cell group, sense wiring, pack history, and permanent-fault logs before reuse."
  },
  "41": {
-  "src": "Batarya Paketi",
-  "title_tr": "DSG Peak Akımı SW limit aşıldı !",
-  "meaning_tr": "----",
-  "action_tr": "----",
+  "title_tr": "Deşarj tepe akımı sınırı aşıldı",
   "title_en": "DSG Peak Current SW limit exceeded!",
-  "meaning_en": "The BMS detected that the discharge peak-current software limit was exceeded.",
-  "action_en": "Reduce traction/load demand and check controller current request, BMS discharge-current limit settings, current sensor reading, and event logs.",
-  "source_tr": "Batarya Paketi",
-  "source_en": "Battery Pack"
+  "action_tr": "Yükü azaltın. Arıza anındaki sürücü akım talebini, ölçülen tepe akımını ve BMS deşarj sınırını karşılaştırın.",
+  "action_en": "Reduce traction/load demand and check controller current request, BMS discharge-current limit settings, current sensor reading, and event logs."
  },
  "42": {
-  "src": "Batarya Paketi",
-  "title_tr": "CHG Peak Akımı SW limit aşıldı !",
-  "meaning_tr": "----",
-  "action_tr": "----",
+  "title_tr": "Şarj tepe akımı sınırı aşıldı",
   "title_en": "CHG Peak Current SW limit exceeded!",
-  "meaning_en": "The BMS detected that the charge peak-current software limit was exceeded.",
-  "action_en": "Reduce charger current and check charger configuration, CAN charge-current command, BMS charge-current limit settings, and event logs.",
-  "source_tr": "Batarya Paketi",
-  "source_en": "Battery Pack"
+  "action_tr": "Şarjı durdurun. Şarj cihazına gönderilen akım komutunu ve ölçülen tepe akımını BMS şarj sınırıyla karşılaştırın.",
+  "action_en": "Reduce charger current and check charger configuration, CAN charge-current command, BMS charge-current limit settings, and event logs."
  },
  "43": {
-  "src": "Batarya Paketi",
-  "title_tr": "Şarj cihazı süre aşımı!",
-  "meaning_tr": "----",
-  "action_tr": "----",
+  "title_tr": "Şarj cihazı yanıt vermiyor",
   "title_en": "Charger timeout!",
-  "meaning_en": "The BMS detected a charger communication or response timeout.",
-  "action_en": "Check charger power, charger CAN wiring, CAN IDs, baud rate, charger wake-up signal, and BMS charger-timeout settings.",
-  "source_tr": "Batarya Paketi",
-  "source_en": "Battery Pack"
+  "action_tr": "Şarj cihazının beslemesini ve durum göstergesini kontrol edin. Servise CAN bağlantısını, mesaj kimliklerini ve haberleşme hızını doğrulatın.",
+  "action_en": "Check charger power, charger CAN wiring, CAN IDs, baud rate, charger wake-up signal, and BMS charger-timeout settings."
  },
  "44": {
-  "src": "Batarya Paketi",
-  "title_tr": "Illegal Charger Detected !",
-  "meaning_tr": "----",
-  "action_tr": "----",
+  "title_tr": "Onaylanmamış şarj cihazı algılandı",
   "title_en": "Illegal Charger Detected!",
-  "meaning_en": "The BMS detected an unauthorized or incompatible charger.",
-  "action_en": "Use an approved charger and check charger identification, CAN messages, voltage/current compatibility, and charger-authorization settings.",
-  "source_tr": "Batarya Paketi",
-  "source_en": "Battery Pack"
+  "action_tr": "Şarjı durdurun. Cihazın bu batarya için onaylı olduğunu doğrulayın. Onaylı cihaz tanınmıyorsa CAN kimlik mesajlarını servise iletin.",
+  "action_en": "Use an approved charger and check charger identification, CAN messages, voltage/current compatibility, and charger-authorization settings."
  },
  "45": {
-  "src": "Batarya Paketi",
-  "title_tr": "illegal_charge_current_detected!",
-  "meaning_tr": "----",
-  "action_tr": "----",
+  "title_tr": "İzin verilmeyen şarj akımı algılandı",
   "title_en": "Illegal charge current detected!",
-  "meaning_en": "The BMS detected illegal or unexpected charge current.",
-  "action_en": "Stop charging and check charger output, charge-current command, current sensor reading, contactor state, and BMS charge-permission logic.",
-  "source_tr": "Batarya Paketi",
-  "source_en": "Battery Pack"
- },
- "46": {
-  "src": "Batarya Paketi",
-  "title_tr": "Reserved",
-  "meaning_tr": "----",
-  "action_tr": "----",
-  "title_en": "Reserved",
-  "meaning_en": "This BMS fault slot is reserved and has no assigned service meaning in the current list.",
-  "action_en": "Read the BMS diagnostic log or firmware documentation to confirm whether this reserved code is used in this build.",
-  "source_tr": "Batarya Paketi",
-  "source_en": "Battery Pack"
- },
- "47": {
-  "src": "Batarya Paketi",
-  "title_tr": "Reserved",
-  "meaning_tr": "----",
-  "action_tr": "----",
-  "title_en": "Reserved",
-  "meaning_en": "This BMS fault slot is reserved and has no assigned service meaning in the current list.",
-  "action_en": "Read the BMS diagnostic log or firmware documentation to confirm whether this reserved code is used in this build.",
-  "source_tr": "Batarya Paketi",
-  "source_en": "Battery Pack"
- },
- "48": {
-  "src": "Tanımsız",
-  "title_tr": "Hata Kodu 210",
-  "meaning_tr": "LED kombinasyonuna karşılık gelen gerçek arıza teknik veri tabanında yok. ",
-  "action_tr": "---",
-  "source_tr": "Tanımsız",
-  "source_en": "Undefined",
-  "title_en": "Unassigned LED combination 210",
-  "meaning_en": "This LED combination is not assigned to a verified fault code in the current database.",
-  "action_en": "Do not replace components based on this LED combination alone. Recheck the LED pattern, verify that the latest service database is loaded, and contact engineering if this combination appears repeatedly."
+  "action_tr": "Şarjı durdurun. BMS şarj iznini, akım komutunu ve ölçülen akımı karşılaştırın. Şarj cihazı çıkışını ve kontaktör durumunu servise kontrol ettirin.",
+  "action_en": "Stop charging and check charger output, charge-current command, current sensor reading, contactor state, and BMS charge-permission logic."
  }
 };
 const bdiOutputs = [
@@ -2474,7 +2210,11 @@ function buildUI(){
   btn.dataset.original??=btn.textContent;
   btn.textContent=tr(btn.dataset.original,['Zapi schematic','Curtis schematic','Neos schematic','SGMS Lithium V2.xx','SGMS BDI schematic','SG lithium conversion','Mastiff M conversion','CAN IDs','Curtis alarms','Neos controller info','Hide schematic'][i]||btn.dataset.original);
  });
- document.querySelector('.title').textContent=tr('Mastiff CANbus BDI tanı kılavuzu','Mastiff CANbus BDI diagnostics');
+ document.title=document.querySelector('.title').textContent=tr('Mastiff Hata Tanı Klavuzu','Mastiff Diagnostic Guide');
+ document.querySelector('[for=lang]').textContent=tr('Dil','Language');
+ get('legalHeading').textContent=tr('Yasal uyarı','Disclaimer');
+ get('legalText').textContent=tr('Batarya ve elektrik devrelerine yalnızca yetkili servis personeli müdahale etmelidir. Bu kılavuz bilgilendirme amaçlıdır. Aynı LED dizilimi birden fazla durumu gösterebilir. Sonuçlar araç modeline ve yazılım sürümüne göre değişebilir. Bu araç, üreticinin servis talimatlarının veya yetkili servis teşhisinin yerini tutmaz.','Only qualified service personnel should work on batteries or electrical circuits. This guide is for information only. One LED pattern can indicate several conditions. Results may vary by vehicle model and firmware version. This tool does not replace the manufacturer’s service instructions or diagnosis by an authorized technician.');
+ updatePause();
  get('legend').textContent=tr('Hata yanıp sönmesi hızlıdır (0,2 sn). Yavaş 0,8 sn, çok yavaş 1,6 sn. Süreler bir tam çevrim içindir.','Fault LEDs blink fast (0.2 s). Slow takes 0.8 s and very slow takes 1.6 s per full cycle.');
  document.querySelector('[for=codeInput]').textContent=tr('LED kodu','LED code');
  get('decodeBtn').textContent=tr('Göster','Decode');
@@ -2484,20 +2224,41 @@ function buildUI(){
   const wrap=document.createElement('div'), label=document.createElement('label');
   label.className='ledLabelRow';label.htmlFor='lamp'+i;
   const dot=document.createElement('span');dot.className='ledDot';
-  label.append(dot,(i+1)+' · '+tr(['Kırmızı','Sarı','Sarı','Yeşil','Yeşil'],['Red','Yellow','Yellow','Green','Green'])[i]);
+  label.append(dot,'LED'+(5-i)+' · '+tr(['Kırmızı','Sarı','Sarı','Yeşil','Yeşil'],['Red','Yellow','Yellow','Green','Green'])[i]);
   const s=document.createElement('select');s.id=label.htmlFor;
   for(let j of [0,1,4,2,3])s.add(new Option(names()[j],j));
   s.value=last[i]??'0';s.onchange=()=>{decodeAndRender(true)};
   selects[i]=s;wrap.append(label,s);grid.append(wrap);
  }
 }
+let paused=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function updatePause(){
+ document.body.classList.toggle('paused',paused);
+ get('pause').setAttribute('aria-pressed',String(paused));
+ get('pause').textContent=paused?tr('Oynat','Play'):tr('Duraklat','Pause');
+}
+get('pause').onclick=()=>{paused=!paused;updatePause();syncLamps()};
+const lenses=document.querySelectorAll('.lens');
+// The BDI uses one shared timer per blink speed, even when LEDs are set separately.
+let syncFrame;
+function syncLamps(){
+ cancelAnimationFrame(syncFrame);
+ syncFrame=requestAnimationFrame(()=>{
+  for(const a of document.querySelector('.instrument').parentElement.getAnimations({subtree:true})){
+   if(a.animationName==='pulse')a.startTime=0;
+  }
+ });
+}
 function lamps(d){
  const dots=grid.querySelectorAll('.ledDot');
  selects.forEach((s,i)=>{
   const v=Number(d[i]);s.value=String(v);
   dots[i].style.background=v?['#ff3b3b','#ffd24d','#ffd24d','#39d98a','#39d98a'][i]:'#000';
-  dots[i].className='ledDot '+['','on','on blink','on fastblink','on very'][v];
+  const mode=['','on','on blink','on fastblink','on very'][v];
+  dots[i].className='ledDot '+mode;
+  lenses[i].className='lens '+mode;
  });
+ syncLamps();
 }
 function pattern(n){return weights.map(w=>'013'[Math.floor(n/w)%3]).join('')}
 function show(kind,source,code,title,meaning,action,detail){
@@ -2515,15 +2276,14 @@ function decodeAndRender(fromLamps=false){
  const typed=!fromLamps&&raw.value!=='';
  const invalid=!fromLamps&&!raw.validity.valid;
  const d=typed&&!invalid?pattern(Number(raw.value)):selects.map(s=>s.value).join('');
+ // The preview always follows the controls. Only firmware outputs can produce a diagnosis.
+ lamps(invalid?'00000':d);
  if(invalid||!supported.has(d)){
   if(fromLamps)raw.value='';
-  if(typed||invalid)selects.forEach(s=>s.value='0');
-  grid.querySelectorAll('.ledDot').forEach(dot=>{dot.className='ledDot';dot.style.background='#000'});
   raw.placeholder='—';
   if(!typed&&!invalid&&d==='00000'){show('','','','','','','');get('resultCard').hidden=true;return;}
   return unknown('');
  }
- lamps(d);
  const n=/[24]/.test(d)?null:[...d].reduce((a,v,i)=>a+weights[i]*(v==='3'?2:Number(v)),0);
  if(fromLamps)raw.value=n??'';
  raw.placeholder=n===null?'—':'0–242';
@@ -2537,12 +2297,9 @@ function decodeAndRender(fromLamps=false){
  const label=tr('Olası durumlar','Possible states');
  if(n>=163&&n<=210){
   const b=n-162,rec=battery[b];
-  const reserved=[8,9,12,13,38,39,40,46,47,48].includes(b);
-  const title={1:tr('Ön şarj tamamlanmadı','Precharge incomplete'),2:tr('Ana kontaktör sürücüsü kısa devre','Main contactor driver short'),3:tr('Ana kontaktör gerilim düşümü yüksek','Excessive main contactor voltage drop'),4:tr('Isıtıcı arızası','Heater fault'),7:tr('SMBus bağlantısı kesildi','SMBus disconnected'),33:tr('STOF sıcaklık koruması','STOF temperature protection')}[b];
-  if(reserved)return unknown('');
+  if(!rec)return unknown('');
   return show(tr('Batarya hatası','Battery fault'),'BMS','BMS '+b,
-   title||field(rec,'title'),title?'':field(rec,'meaning'),
-   [4,7,33].includes(b)?'':field(rec,'action'),detail);
+   field(rec,'title'),'',field(rec,'action'),detail);
  }
  if(alarms[n]){
   const ids=alarms[n], note=notes[n], extra=[];
