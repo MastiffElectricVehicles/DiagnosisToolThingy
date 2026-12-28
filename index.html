@@ -143,15 +143,13 @@ select option{background:#15202e;color:#eef6ff}
     .lens.fastblink:after,.ledDot.fastblink{animation:pulse .2s steps(1,end) infinite}
     .lens.blink:after,.ledDot.blink{animation:pulse .8s steps(1,end) infinite}
     .lens.very:after,.ledDot.very{animation:pulse 1.6s steps(1,end) infinite}
-    .paused .lens.on:after,.paused .ledDot.on{animation:none}
-    #pause{position:absolute;right:10px;bottom:10px;background:#0b111a;padding:6px 10px;width:auto;font-size:12px}
     #schematicCard .btn{background:#1b2b3c;color:#b9daff;border:1px solid #30445a;font-weight:550}
     #schematicCard .btn:hover{background:#243e59}
     .legal{font-size:13px;line-height:1.55;color:#aab8ca;margin-top:22px}
     .legal strong{color:#e0e8f4}
     .legal p{margin:4px 0 10px}
     .legal a{color:#8ec5ff;margin-right:18px;text-decoration:underline;text-underline-offset:3px}
-    @media(max-width:620px){.hdr .language{display:flex;align-items:center;justify-content:space-between}.language select{width:135px}.language label{margin:0}.panel{width:98%}.instrument{padding:5px 0 32px}.brand img{width:48px;height:47px}#pause{bottom:4px;right:6px}.wrap{padding:12px}}
+    @media(max-width:620px){.hdr .language{display:flex;align-items:center;justify-content:space-between}.language select{width:135px}.language label{margin:0}.panel{width:98%}.instrument{padding:5px 0}.brand img{width:48px;height:47px}.wrap{padding:12px}}
 </style>
 </head>
 
@@ -177,7 +175,6 @@ select option{background:#15202e;color:#eef6ff}
 <span class="lens" style="left:60.6957%;top:35.3357%;--lamp:#23ed57"></span>
 <span class="lens" style="left:71.3043%;top:39.2226%;--lamp:#23ed57"></span>
 </div>
-        <button id="pause" type="button" aria-pressed="false"></button>
       </div>
       <div class="grid" id="ledGrid"></div>
 
@@ -2214,7 +2211,6 @@ function buildUI(){
  document.querySelector('[for=lang]').textContent=tr('Dil','Language');
  get('legalHeading').textContent=tr('Yasal uyarı','Disclaimer');
  get('legalText').textContent=tr('Batarya ve elektrik devrelerine yalnızca yetkili servis personeli müdahale etmelidir. Bu kılavuz bilgilendirme amaçlıdır. Aynı LED dizilimi birden fazla durumu gösterebilir. Sonuçlar araç modeline ve yazılım sürümüne göre değişebilir. Bu araç, üreticinin servis talimatlarının veya yetkili servis teşhisinin yerini tutmaz.','Only qualified service personnel should work on batteries or electrical circuits. This guide is for information only. One LED pattern can indicate several conditions. Results may vary by vehicle model and firmware version. This tool does not replace the manufacturer’s service instructions or diagnosis by an authorized technician.');
- updatePause();
  get('legend').textContent=tr('Hata yanıp sönmesi hızlıdır (0,2 sn). Yavaş 0,8 sn, çok yavaş 1,6 sn. Süreler bir tam çevrim içindir.','Fault LEDs blink fast (0.2 s). Slow takes 0.8 s and very slow takes 1.6 s per full cycle.');
  document.querySelector('[for=codeInput]').textContent=tr('LED kodu','LED code');
  get('decodeBtn').textContent=tr('Göster','Decode');
@@ -2231,13 +2227,6 @@ function buildUI(){
   selects[i]=s;wrap.append(label,s);grid.append(wrap);
  }
 }
-let paused=matchMedia('(prefers-reduced-motion: reduce)').matches;
-function updatePause(){
- document.body.classList.toggle('paused',paused);
- get('pause').setAttribute('aria-pressed',String(paused));
- get('pause').textContent=paused?tr('Oynat','Play'):tr('Duraklat','Pause');
-}
-get('pause').onclick=()=>{paused=!paused;updatePause();syncLamps()};
 const lenses=document.querySelectorAll('.lens');
 // The BDI uses one shared timer per blink speed, even when LEDs are set separately.
 let syncFrame;
