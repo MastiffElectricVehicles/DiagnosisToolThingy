@@ -187,8 +187,6 @@ select option{background:#15202e;color:#eef6ff}
       <div class="grid" id="ledGrid"></div>
 
       <div class="small" id="legend"></div>
-      <div style="margin-top:14px"><label for="nativePicker" id="nativeLabel"></label>
-      <select id="nativePicker" style="width:100%;max-width:100%"></select></div>
       <div class="sep"></div>
       <div class="row">
         <div><label for="codeInput"></label><input id="codeInput" type="number" min="0" max="242" placeholder="0–242"></div>
@@ -2204,50 +2202,11 @@ for(const [id,[name,n]] of Object.entries(master)){
  if(n) (alarms[n]??=[]).push(id);
 }
 const names=()=>tr(['Kapalı','Sürekli açık','Yavaş','Hızlı','Çok yavaş'],['Off','Solid','Slow','Fast','Very slow']);
-const nativeMap={"D": {"18": ["Controller Overcurrent", 100], "19": ["Current Sensor Fault", 101], "20": ["Precharge Failed", 102], "21": ["Controller Severe Undertemp", 103], "22": ["Controller Severe Overtemp", 104], "23": ["Severe B+ Undervoltage / Severe KSI Undervoltage", 105], "24": ["Severe B+ Overvoltage / Severe KSI Overvoltage", 106], "25": ["Coil6 Driver Open/Short", 107], "26": ["Coil7 Driver Open/Short", 108], "33": ["Lithium Battery Failure", 109], "34": ["Controller Overtemp Cutback", "22000"], "35": ["B+ Undervoltage Cutback", "22200"], "36": ["B+ Overvoltage Cutback", "22200"], "37": ["Ext 5V Supply Failure", 110], "38": ["Ext 12V Supply Failure", 111], "40": ["Motor Temp Hot Cutback", "22220"], "41": ["Motor Temp Sensor Fault", 112], "49": ["Coil1 Driver Open/Short / Main Open/Short", 113], "50": ["Coil2 Driver Open/Short / EMBrake Open/Short", 114], "51": ["Coil3 Driver Open/Short", 115], "52": ["Coil4 Driver Open/Short", 116], "53": ["Coil5 Driver Open/Short", 117], "54": ["Encoder Fault", 118], "55": ["Motor Open", 119], "56": ["Main Contactor Welded", 120], "57": ["Main Contactor Did Not Close", 123], "58": ["Push Mode Detected", 124], "65": ["Throttle Wiper High", 125], "66": ["Throttle Wiper Low", 126], "67": ["Pot2 Wiper High", 127], "68": ["Pot2 Wiper Low", 128], "69": ["Over Speed Fault", 129], "70": ["EEPROM Failure", 130], "71": ["HPD/Sequencing Fault / Emer Rev HPD", 131], "72": ["Steer Fault", 132], "73": ["Parameter Change Fault", 133], "81": ["Controller Temp Sensor Fault", 134], "82": ["Controller Undertemp Cutback", "22000"], "83": ["Throttle Switch Fault", 135], "84": ["Low BDI", 0], "85": ["Motor Severe Overtemp", 136], "86": ["Pot High Fault", 137], "87": ["Software Err", 138], "88": ["SafetyBelt Fault", 139], "89": ["Charging Warning", 0], "97": ["MOS Fault", 140], "98": ["Comp Failure", 141], "99": ["Internal Communication Failure", 142], "100": ["Param Sync Fault", 143], "101": ["Encryption Fault", 144], "102": ["MotorVoltage Fault", 145], "103": ["Pump SRO Fault", 0], "104": ["Parameter Fault", 146], "105": ["IPMSM PowerON Speed ERR", 147], "113": ["BMS PDO Timeout", 148], "114": ["PDO Timeout", 149], "115": ["Stall Detected", 150], "116": ["Gear Sequencing Fault", 151], "118": ["CMD Device PDO Timeout", 152], "120": ["Mode Switching Failed", 153], "121": ["Handbrake Not Engaged", 154], "129": ["Handbrake Not Released", 155], "130": ["BMS Source Config Fault", 156], "131": ["Driver Supply Failure", 157], "135": ["Motor Characterization Error", 0], "136": ["Encoder Pulse Error", 158], "146": ["EM Brake Failed To Set", 159], "147": ["Pump Throttle Fault", 0], "148": ["Emer Rev Timeout", 160], "149": ["Parameter Conflict Err", 161], "150": ["Pump HPD Sequencing", 0]}, "Z": {"209": ["PARAM RESTORE", 14], "244": ["WARNING SLAVE", 1], "17": ["LOGIC FAILURE #3", 17], "60": ["CAPACITOR CHARGE", 60], "30": ["VMN LOW", 30], "74": ["DRIVER SHORTED", 74], "235": ["CTRAP THRESHOLD", 99], "31": ["VMN HIGH", 31], "226": ["VACC OUT RANGE", 85], "53": ["STBY I HIGH", 53], "38": ["CONTACTOR OPEN", 38], "86": ["PEDAL WIRE KO", 86], "254": ["EB. DRIV.SHRT.", 40], "19": ["LOGIC FAILURE #1", 19], "18": ["LOGIC FAILURE #2", 18], "243": ["THROTTLE PROG.", 48], "80": ["FORW + BACK", 80], "78": ["VACC NOT OK", 78], "75": ["CONTACTOR DRIVER", 75], "62": ["TH. PROTECTION", 62], "221": ["HANDBRAKE", 46], "65": ["MOTOR TEMPERAT.", 65], "251": ["WRONG SET BAT.", 41], "250": ["THERMIC SENS. KO", 61], "218": ["SENS MOT TEMP KO", 68], "248": ["NO CAN MSG.", 67], "246": ["EB. DRIV.OPEN", 42], "237": ["ANALOG INPUT", 96], "8": ["WATCHDOG", 8], "204": ["BRAKE RUN OUT", 63], "233": ["POWERMOS SHORTED", 89], "37": ["CONTACTOR CLOSED", 37], "228": ["TILLER OPEN", 51], "232": ["CONT. DRV. EV", 21], "234": ["DRV. SHOR. EV", 21], "217": ["PEV NOT OK", 25], "220": ["VKEY OFF SHORTED", 20], "211": ["STALL ROTOR", 11], "240": ["EVP DRIVER OPEN", 9], "202": ["VDC LINK OVERV.", 77], "236": ["CURRENT GAIN", 92], "241": ["COIL SHOR. EVAUX", 21], "242": ["OPEN COIL EV.", 15], "216": ["EB. COIL OPEN", 43], "230": ["LC COIL OPEN", 22], "253": ["FIELD ORIENT. KO", 36], "245": ["IQ  MISMATCHED", 24], "180": ["OVERLOAD", 57], "200": ["VDC OFF SHORTED", 88], "179": ["STEER SENSOR KO", 95], "196": ["MOT.PHASE SH.", 47], "205": ["EPS RELAY OPEN", 70], "239": ["CONTROLLER MISM.", 12], "214": ["EVP COIL OPEN", 9], "215": ["EVP DRIV. SHORT.", 9], "229": ["HW FAULT EB.", 34], "227": ["HW FAULT", 32], "210": ["WRONG RAM MEM.", 71], "208": ["EEPROM KO", 13], "223": ["COIL SHOR.  MC", 76], "207": ["INIT VMN LOW", 30], "206": ["INIT VMN HIGH", 31], "213": ["POSITIVE LC OPEN", 35], "222": ["SEAT MISMATCH", 15], "201": ["CURRENT PROFILE", 98], "197": ["WRONG SLAVE VER.", 91], "198": ["M/S PAR CHK MISM", 97], "199": ["PARAM TRANSFER", 93], "238": ["HW FAULT EV.", 16], "212": ["POWER MISMATCH", 39], "193": ["SMARTDRIVER KO", 69], "194": ["AUX BATT. SHORT.", 27], "195": ["POS. EB. SHORTED", 84], "178": ["MOTOR TEMP. STOP", 65], "177": ["COIL SHOR. EB.", 76], "187": ["LIFT+LOW / 2 REQ", 49], "189": ["PUMP INC START", 79], "190": ["PUMP VMN NOT OK", 33], "28": ["PUMP VMN LOW", 28], "29": ["PUMP VMN HIGH", 29], "52": ["PUMP I=0 EVER", 52], "191": ["PUMP I NO ZERO", 56], "175": ["SPEED OVERHEAD", 81], "171": ["ACQUIRING A.S.", 2], "173": ["ACQUIRE END", 2], "181": ["WRONG FBSENS.SET", 83], "172": ["ACQUIRE ABORT", 2], "168": ["SPEED FB.ERR. XX", 3], "163": ["ED SLIP MISMATCH", 7], "164": ["POS.EB.SHORT GND", 84], "170": ["WRONG KEY VOLT.", 41], "155": ["WAIT MOTOR STILL", 45], "169": ["EMERGENCY", 3], "153": ["OFFSET SPD.SENS.", 3], "152": ["SENSOR SUPPLY XX", 82], "203": ["HW FAULT MC", 32], "151": ["POT MISMATCH", 78], "154": ["AGV", 80], "150": ["NO CAN MSG DISP", 66], "148": ["BMS NOT READY", 81], "147": ["BMS FAULT", 82], "146": ["MULTIMOT DIAG XX", 87], "145": ["SAFETY SW.    XX", 87], "143": ["SAFETY INIT.  XX", 87], "142": ["STO-SS1 ALARM XX", 72], "141": ["STO-SS1 ACTIVEXX", 72], "66": ["BATTERY LOW", 0], "79": ["INCORRECT START", 0], "149": ["WRONG PERFORM.", 0], "161": ["RPM HIGH", 0], "162": ["POS.EB.SHORT PIN", 0], "224": ["WAITING FOR NODE", 0], "247": ["DATA ACQUISITION", 0], "249": ["CHECK UP NEEDED", 0]}, "BV2": {"1": ["Precharge incomplete", 163], "2": ["Main contactor driver short", 164], "3": ["Excessive main contactor voltage drop", 165], "4": ["Heater driver fault", 166], "5": ["Aux relay driver fault", 167], "6": ["CAN bus fault", 168], "7": ["Internal SMBus communication lost", 169], "8": ["Reserved", 170], "9": ["Reserved", 171], "10": ["Cell imbalance fault", 172], "11": ["Pack insulation fault", 173], "12": ["Reserved", 174], "13": ["Reserved", 175], "14": ["Very low SOC fault", 176], "15": ["UTD: discharge at too low temperature", 177], "16": ["OTD: discharge at too high temperature", 178], "17": ["UTC: charge at too low temperature", 179], "18": ["OTC: charge at too high temperature", 180], "19": ["ASCD: short circuit detected", 181], "20": ["AOLD: overload detected", 182], "21": ["OCD: high current detected during discharge", 183], "22": ["OCC: high current detected during charge", 184], "23": ["CUV: cell undervoltage", 185], "24": ["COV: cell overvoltage", 186], "25": ["OC: over-capacity charge detected", 187], "26": ["OTBB: battery terminal overtemperature", 188], "27": ["SOT: overtemperature detected, battery sealed!", 189], "28": ["TS3 sensor fault, battery sealed!", 190], "29": ["TS2 sensor fault, battery sealed!", 191], "30": ["TS1 sensor fault, battery sealed!", 192], "31": ["AFEC: AFE communication fault, battery sealed!", 193], "32": ["VIMR: Low-load charge imbalance detected, battery sealed!", 194], "33": ["STOF: FET overtemperature, permanent fault", 195], "34": ["SOCD: overcurrent detected, battery sealed!", 196], "35": ["SOCC: overcurrent detected, battery sealed!", 197], "36": ["SCOV: cell overvoltage detected, battery sealed!", 198], "37": ["SCUV: cell undervoltage detected, battery sealed!", 199], "38": ["Reserved", 200], "39": ["Reserved", 201], "40": ["Reserved", 202], "41": ["DSG Peak Current SW limit exceeded!", 203], "42": ["CHG Peak Current SW limit exceeded!", 204], "43": ["Charger timeout!", 205], "44": ["Illegal Charger Detected!", 206], "45": ["Illegal charge current detected!", 207], "46": ["Reserved", 208], "47": ["Reserved", 209], "48": ["Reserved", 210]}};
-const picker=get('nativePicker');
-const dRows=Object.entries(nativeMap.D);
+const dRows=[["18", ["Controller Overcurrent", 100]], ["19", ["Current Sensor Fault", 101]], ["20", ["Precharge Failed", 102]], ["21", ["Controller Severe Undertemp", 103]], ["22", ["Controller Severe Overtemp", 104]], ["23", ["Severe B+ Undervoltage / Severe KSI Undervoltage", 105]], ["24", ["Severe B+ Overvoltage / Severe KSI Overvoltage", 106]], ["25", ["Coil6 Driver Open/Short", 107]], ["26", ["Coil7 Driver Open/Short", 108]], ["33", ["Lithium Battery Failure", 109]], ["34", ["Controller Overtemp Cutback", "22000"]], ["35", ["B+ Undervoltage Cutback", "22200"]], ["36", ["B+ Overvoltage Cutback", "22200"]], ["37", ["Ext 5V Supply Failure", 110]], ["38", ["Ext 12V Supply Failure", 111]], ["40", ["Motor Temp Hot Cutback", "22220"]], ["41", ["Motor Temp Sensor Fault", 112]], ["49", ["Coil1 Driver Open/Short / Main Open/Short", 113]], ["50", ["Coil2 Driver Open/Short / EMBrake Open/Short", 114]], ["51", ["Coil3 Driver Open/Short", 115]], ["52", ["Coil4 Driver Open/Short", 116]], ["53", ["Coil5 Driver Open/Short", 117]], ["54", ["Encoder Fault", 118]], ["55", ["Motor Open", 119]], ["56", ["Main Contactor Welded", 120]], ["57", ["Main Contactor Did Not Close", 123]], ["58", ["Push Mode Detected", 124]], ["65", ["Throttle Wiper High", 125]], ["66", ["Throttle Wiper Low", 126]], ["67", ["Pot2 Wiper High", 127]], ["68", ["Pot2 Wiper Low", 128]], ["69", ["Over Speed Fault", 129]], ["70", ["EEPROM Failure", 130]], ["71", ["HPD/Sequencing Fault / Emer Rev HPD", 131]], ["72", ["Steer Fault", 132]], ["73", ["Parameter Change Fault", 133]], ["81", ["Controller Temp Sensor Fault", 134]], ["82", ["Controller Undertemp Cutback", "22000"]], ["83", ["Throttle Switch Fault", 135]], ["85", ["Motor Severe Overtemp", 136]], ["86", ["Pot High Fault", 137]], ["87", ["Software Err", 138]], ["88", ["SafetyBelt Fault", 139]], ["97", ["MOS Fault", 140]], ["98", ["Comp Failure", 141]], ["99", ["Internal Communication Failure", 142]], ["100", ["Param Sync Fault", 143]], ["101", ["Encryption Fault", 144]], ["102", ["MotorVoltage Fault", 145]], ["104", ["Parameter Fault", 146]], ["105", ["IPMSM PowerON Speed ERR", 147]], ["113", ["BMS PDO Timeout", 148]], ["114", ["PDO Timeout", 149]], ["115", ["Stall Detected", 150]], ["116", ["Gear Sequencing Fault", 151]], ["118", ["CMD Device PDO Timeout", 152]], ["120", ["Mode Switching Failed", 153]], ["121", ["Handbrake Not Engaged", 154]], ["129", ["Handbrake Not Released", 155]], ["130", ["BMS Source Config Fault", 156]], ["131", ["Driver Supply Failure", 157]], ["136", ["Encoder Pulse Error", 158]], ["146", ["EM Brake Failed To Set", 159]], ["148", ["Emer Rev Timeout", 160]], ["149", ["Parameter Conflict Err", 161]]];
 const stopNote=()=>tr('Sürücü hatası yalnızca araç dururken gösterilir','Inverter faults are displayed only when the vehicle is stationary.');
-function populateNative(){
- const old=picker.value;
- get('nativeLabel').textContent=tr('Modül ve orijinal hata kodu','Module and original fault code');
- picker.replaceChildren(new Option(tr('Kod seçin veya LED’leri ayarlayın','Choose a code or set the LEDs'),''));
- for(const [mod,rows] of Object.entries(nativeMap)){
-  const group=document.createElement('optgroup');group.label=mod;
-  for(const [code,[name,value]] of Object.entries(rows)){
-   const id=mod==='D'?hexId(code):code;
-   const suffix=typeof value==='string'?tr('yavaş','slow'):value?'LED '+value:tr('gösterilmez','no pattern');
-   group.append(new Option(mod+' '+id+' · '+name+' · '+suffix,mod+'-'+code));
-  }
-  picker.append(group);
- }
- picker.value=old;
-}
 function hexId(id){return '0x'+Number(id).toString(16).toUpperCase().padStart(2,'0')}
-function pickNative(){
- const key=picker.value;
- if(!key)return;
- const [mod,id]=key.split('-'),[name,value]=nativeMap[mod][id];
- if(value){
-  lamps(typeof value==='string'?value:pattern(value));decodeAndRender(true);
- }else{
-  raw.value='';lamps('00000');
-  const label=tr('Özel LED deseni yok','No dedicated LED pattern')+' · '+mod;
-  const title=(mod==='D'?hexId(id):id)+' · '+name;
-  const info=mod==='D'?tr('Bu kod LED göstergesinden filtrelenir. CAN 0x38D üzerinden kontrol edin.','Filtered from the LEDs. Check CAN 0x38D for the original code.'):tr('Bu alarm için ayrı bir gösterge yoktur.','This alarm has no dedicated indication.');
-  show(label,title,info,'','');
- }
- picker.value=key;
-}
-picker.onchange=pickNative;
-function fromBench(){
- const m=location.hash.match(/^#led=([01234]{5})$/);
- if(m){lamps(m[1]);decodeAndRender(true)}
-}
-window.addEventListener('hashchange',fromBench);
 for(const [, [,v]] of dRows)if(v)supported.add(typeof v==='string'?v:pattern(v));
 function buildUI(){
- populateNative();
  const last=selects.map(s=>s.value);
  grid.replaceChildren();
  document.documentElement.lang=lang.value;
@@ -2312,7 +2271,6 @@ function show(kind,title,meaning,action,detail,fault=false){
  get('outAction').textContent=valid(action)?action:'';get('outRaw').textContent=detail;
 }
 function decodeAndRender(fromLamps=false){
- picker.value='';
  const typed=!fromLamps&&raw.value!=='';
  const invalid=!fromLamps&&!raw.validity.valid;
  const d=typed&&!invalid?pattern(Number(raw.value)):selects.map(s=>s.value).join('');
@@ -2346,12 +2304,12 @@ function decodeAndRender(fromLamps=false){
  const label=tr('Olası durumlar','Possible states');
  if(n>=163&&n<=210){
   const b=n-162,rec=battery[b];
-  if(!rec)return show(tr('Batarya hatası','Battery fault')+' · BV2','BV2 '+b,tr('Ayrılmış kod','Reserved code'),'',detail,true);
-  return show(tr('Batarya hatası','Battery fault')+' · BV2','BV2 '+b+' · '+rec.title_en,
+  if(!rec)return unknown('');
+  return show(tr('Batarya hatası','Battery fault'),'BMS '+b+' · '+rec.title_en,
    tr(rec.title_tr,''),field(rec,'action'),detail,true);
  }
  if(alarms[n]){
-  const ids=alarms[n], note=notes[n], extra=[stopNote()];
+  const ids=alarms[n], note=notes[n], extra=[];
   if(states.length)extra.push(label+'\n'+states.join('\n'));
   if(ids.every(k=>specific[k]))extra.push(ids.map(k=>k+' · '+tr(...specific[k])).join('\n'));
   else if(note&&ids.length===1)extra.push(field(note,'meaning'));
@@ -2359,8 +2317,8 @@ function decodeAndRender(fromLamps=false){
   const action=note&&n!==51?field(note,'action'):'';
   const prefix=scope[n]?'CAN '+scope[n]:ids.length>1||states.length?'LED '+n:'';
   const service=action&&/[a-zA-ZçğıöşüÇĞİÖŞÜ]/.test(action)?(prefix?prefix+' · ':'')+action:'';
-  return show(tr('Sürücü alarmı','Inverter alarm')+' · Z',
-   ids.map(k=>'Z '+k+' · '+master[k][0]).join('\n'),extra.join('\n\n'),
+  return show((states.length||ids.length>1)?tr('Birden fazla olasılık','Multiple possibilities'):tr('Sürücü alarmı','Inverter alarm'),
+   ids.map(k=>'CAN '+k+' · '+master[k][0]).join('\n'),extra.join('\n\n'),
    service,detail,true);
  }
  if(states.length)return show(state,label,states.join('\n'),'',detail);
@@ -2370,7 +2328,7 @@ function unknown(detail){
  return show(tr('Kayıt yok','No match'),tr('Girilen hata kodu kayıtlı değil.','No entry for this fault code.'),'','',detail);
 }
 raw.oninput=()=>{if(!raw.value&&!raw.validity.badInput)lamps('00000');decodeAndRender()};
-lang.onchange=()=>{buildUI();if(picker.value)pickNative();else decodeAndRender()};
+lang.onchange=()=>{buildUI();decodeAndRender()};
 get('decodeBtn').onclick=()=>decodeAndRender();
 
 
@@ -2465,7 +2423,7 @@ function showSchematic(kind) {
 
     // Init
     buildUI();
-    decodeAndRender();fromBench();
+    decodeAndRender();
   
     // Gandalf popup (hidden in footer text)
     (function () {
