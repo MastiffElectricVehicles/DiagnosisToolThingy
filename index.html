@@ -2202,6 +2202,73 @@ for(const [id,[name,n]] of Object.entries(master)){
  if(n) (alarms[n]??=[]).push(id);
 }
 const names=()=>tr(['Kapalı','Sürekli açık','Yavaş','Hızlı','Çok yavaş'],['Off','Solid','Slow','Fast','Very slow']);
+const dalaTR={
+ "18": "Motor akımı sürücünün izin verdiği sınırı aştı.",
+ "19": "Sürücü, akım sensöründen geçerli bir ölçüm alamıyor.",
+ "20": "Ana kontaktör kapanmadan önce sürücünün iç kondansatörleri gereken gerilime ulaşmadı.",
+ "21": "Sürücü sıcaklığı güvenli çalışma aralığının altına düştü.",
+ "22": "Sürücü sıcaklığı kritik üst sınırı aştı.",
+ "23": "Ana besleme (B+) veya kontak girişi (KSI) gerilimi kritik alt sınırın altında.",
+ "24": "Ana besleme (B+) veya kontak girişi (KSI) gerilimi kritik üst sınırın üzerinde.",
+ "25": "Sürücü, 6 numaralı bobin çıkışında açık devre veya kısa devre algıladı.",
+ "26": "Sürücü, 7 numaralı bobin çıkışında açık devre veya kısa devre algıladı.",
+ "33": "Lityum bataryanın yönetim sistemi sürücüye arıza bildirdi.",
+ "34": "Sürücü ısındığı için izin verilen akımı azaltıyor.",
+ "35": "Ana besleme gerilimi düştüğü için sürücü çekiş akımını sınırlıyor.",
+ "36": "Ana besleme gerilimi yükseldiği için sürücü rejeneratif frenleme akımını sınırlıyor.",
+ "37": "Harici sensörlerin 5 V besleme gerilimi normal aralığın dışında.",
+ "38": "Harici cihazların 12 V besleme gerilimi normal aralığın dışında.",
+ "40": "Motor sıcaklığı yükseldiği için sürücü motor akımını sınırlıyor.",
+ "41": "Sürücü, motor sıcaklık sensöründen geçerli bir ölçüm alamıyor.",
+ "49": "Sürücü, 1 numaralı bobin veya ana kontaktör devresinde açık devre ya da kısa devre algıladı.",
+ "50": "Sürücü, 2 numaralı bobin veya elektromanyetik fren devresinde açık devre ya da kısa devre algıladı.",
+ "51": "Sürücü, 3 numaralı bobin çıkışında açık devre veya kısa devre algıladı.",
+ "52": "Sürücü, 4 numaralı bobin çıkışında açık devre veya kısa devre algıladı.",
+ "53": "Sürücü, 5 numaralı bobin çıkışında açık devre veya kısa devre algıladı.",
+ "54": "Sürücü, motor enkoderinden geçerli hız veya konum bilgisi alamıyor.",
+ "55": "Sürücü, motor bağlantılarında açık devre algıladı.",
+ "56": "Ana kontaktör açık olması gerekirken kapalı görünüyor. Kontaklar yapışmış olabilir.",
+ "57": "Ana kontaktör, kapatma komutuna rağmen kapanmadı.",
+ "58": "Sürücü, aracı elle hareket ettirmek için kullanılan itme modunun etkin olduğunu algıladı.",
+ "65": "Gaz pedalı konum sinyali ayarlanan üst sınırın üzerinde.",
+ "66": "Gaz pedalı konum sinyali ayarlanan alt sınırın altında.",
+ "67": "İkinci potansiyometrenin çıkış gerilimi ayarlanan üst sınırın üzerinde.",
+ "68": "İkinci potansiyometrenin çıkış gerilimi ayarlanan alt sınırın altında.",
+ "69": "Motor devri izin verilen azami değeri aştı.",
+ "70": "Sürücü, kalıcı belleğindeki verileri okurken veya kaydederken hata algıladı.",
+ "71": "Gaz pedalı, yön seçimi veya acil geri hareket sinyali beklenen sırada gelmedi.",
+ "72": "Direksiyon sinyali geçerli aralığın dışında veya direksiyon kontrol ünitesi arıza bildirdi.",
+ "73": "Güvenlikle ilgili bir ayar değişti. Yeni ayarın devreye girmesi için sürücünün yeniden başlatılması gerekiyor.",
+ "81": "Sürücü, kendi sıcaklık sensöründen geçerli bir ölçüm alamıyor.",
+ "82": "Sürücü sıcaklığı düşük olduğu için çekiş ve frenleme akımları sınırlanıyor.",
+ "83": "Gaz pedalı anahtarı beklenen açma veya kapama sinyalini vermedi.",
+ "85": "Motor sıcaklığı kritik üst sınırı aştı.",
+ "86": "Potansiyometrenin üst besleme ucundaki gerilim normal aralığın dışında.",
+ "87": "Sürücünün dahili yazılımında hata oluştu.",
+ "88": "Emniyet kemeri anahtarından beklenen sinyal gelmedi.",
+ "97": "Sürücünün güç anahtarlama devresinde MOSFET arızası algılandı.",
+ "98": "Sürücünün dahili karşılaştırma devresinde hata algılandı.",
+ "99": "Sürücünün iç birimleri arasındaki haberleşme kesildi.",
+ "100": "Sürücünün iç birimleri parametre değerlerini eşitleyemedi.",
+ "101": "Sürücü yazılımının şifreleme işleminde hata oluştu.",
+ "102": "Motor faz gerilimlerini ölçen devrede hata algılandı.",
+ "104": "Sürücü parametreleri kaydederken hata algıladı.",
+ "105": "Sürücü açılış sırasında motorun dönmekte olduğunu algıladı.",
+ "113": "Batarya yönetim sisteminden beklenen periyodik CAN mesajı zamanında gelmedi.",
+ "114": "Sürücünün beklediği periyodik CAN mesajlarından biri zamanında gelmedi.",
+ "115": "Sürücü motora güç uygulamasına rağmen motorun dönmediğini algıladı.",
+ "116": "Araç çalıştırılırken yön seçimi beklenen sırada yapılmadı.",
+ "118": "Ekran veya kumanda kolundan beklenen periyodik CAN mesajı zamanında gelmedi.",
+ "120": "Sürücü, istenen çalışma moduna geçemedi.",
+ "121": "Sürücü, park freninin devreye girmesi gereken durumda frenin çekilmediğini algıladı.",
+ "129": "Sürücü, park freninin hâlâ çekili olduğunu algıladı.",
+ "130": "Sürücü kurşun asitli batarya için ayarlanmış ancak lityum batarya mesajı alıyor.",
+ "131": "Sürücünün dahili sürme devresinde besleme gerilimi hatası algılandı.",
+ "136": "Ayarlanan enkoder darbe sayısı motordaki enkoderle uyuşmuyor.",
+ "146": "Elektromanyetik fren devreye girme komutundan sonra motor hareketi algılandı.",
+ "148": "Acil geri hareket için izin verilen süre doldu.",
+ "149": "Sürücüde birbiriyle uyumsuz parametre değerleri ayarlanmış."
+};
 const dRows=[["18", ["Controller Overcurrent", 100]], ["19", ["Current Sensor Fault", 101]], ["20", ["Precharge Failed", 102]], ["21", ["Controller Severe Undertemp", 103]], ["22", ["Controller Severe Overtemp", 104]], ["23", ["Severe B+ Undervoltage / Severe KSI Undervoltage", 105]], ["24", ["Severe B+ Overvoltage / Severe KSI Overvoltage", 106]], ["25", ["Coil6 Driver Open/Short", 107]], ["26", ["Coil7 Driver Open/Short", 108]], ["33", ["Lithium Battery Failure", 109]], ["34", ["Controller Overtemp Cutback", "22000"]], ["35", ["B+ Undervoltage Cutback", "22200"]], ["36", ["B+ Overvoltage Cutback", "22200"]], ["37", ["Ext 5V Supply Failure", 110]], ["38", ["Ext 12V Supply Failure", 111]], ["40", ["Motor Temp Hot Cutback", "22220"]], ["41", ["Motor Temp Sensor Fault", 112]], ["49", ["Coil1 Driver Open/Short / Main Open/Short", 113]], ["50", ["Coil2 Driver Open/Short / EMBrake Open/Short", 114]], ["51", ["Coil3 Driver Open/Short", 115]], ["52", ["Coil4 Driver Open/Short", 116]], ["53", ["Coil5 Driver Open/Short", 117]], ["54", ["Encoder Fault", 118]], ["55", ["Motor Open", 119]], ["56", ["Main Contactor Welded", 120]], ["57", ["Main Contactor Did Not Close", 123]], ["58", ["Push Mode Detected", 124]], ["65", ["Throttle Wiper High", 125]], ["66", ["Throttle Wiper Low", 126]], ["67", ["Pot2 Wiper High", 127]], ["68", ["Pot2 Wiper Low", 128]], ["69", ["Over Speed Fault", 129]], ["70", ["EEPROM Failure", 130]], ["71", ["HPD/Sequencing Fault / Emer Rev HPD", 131]], ["72", ["Steer Fault", 132]], ["73", ["Parameter Change Fault", 133]], ["81", ["Controller Temp Sensor Fault", 134]], ["82", ["Controller Undertemp Cutback", "22000"]], ["83", ["Throttle Switch Fault", 135]], ["85", ["Motor Severe Overtemp", 136]], ["86", ["Pot High Fault", 137]], ["87", ["Software Err", 138]], ["88", ["SafetyBelt Fault", 139]], ["97", ["MOS Fault", 140]], ["98", ["Comp Failure", 141]], ["99", ["Internal Communication Failure", 142]], ["100", ["Param Sync Fault", 143]], ["101", ["Encryption Fault", 144]], ["102", ["MotorVoltage Fault", 145]], ["104", ["Parameter Fault", 146]], ["105", ["IPMSM PowerON Speed ERR", 147]], ["113", ["BMS PDO Timeout", 148]], ["114", ["PDO Timeout", 149]], ["115", ["Stall Detected", 150]], ["116", ["Gear Sequencing Fault", 151]], ["118", ["CMD Device PDO Timeout", 152]], ["120", ["Mode Switching Failed", 153]], ["121", ["Handbrake Not Engaged", 154]], ["129", ["Handbrake Not Released", 155]], ["130", ["BMS Source Config Fault", 156]], ["131", ["Driver Supply Failure", 157]], ["136", ["Encoder Pulse Error", 158]], ["146", ["EM Brake Failed To Set", 159]], ["148", ["Emer Rev Timeout", 160]], ["149", ["Parameter Conflict Err", 161]]];
 const stopNote=()=>tr('Sürücü hatası yalnızca araç dururken gösterilir','Inverter faults are displayed only when the vehicle is stationary.');
 function hexId(id){return '0x'+Number(id).toString(16).toUpperCase().padStart(2,'0')}
@@ -2295,8 +2362,21 @@ function decodeAndRender(fromLamps=false){
   const kind=cut?tr('Güç kısıtlaması','Power cutback'):tr('Sürücü alarmı','Inverter alarm');
   const title=dalaRows.map(([id,[name]])=>'D '+hexId(id)+' · '+name).join('\n');
   const why=cut?tr('Hareket sırasında da gösterilir. Tüm etkin LED’ler birlikte yavaş yanıp söner.','Also displayed while moving. All active LEDs blink slowly together.'):stopNote();
-  const action=dalaRows.length>1?tr('Kesin kod için 0x38D mesajının 5. baytını (sıfır tabanlı) kontrol edin.','Check byte 5 (zero-based) of 0x38D for the exact code.'):'';
-  return show(kind+' · D',title,why,action,detail,!cut);
+  show(kind+' · D',title,why,'',detail,!cut);
+  if(lang.value==='tr'){
+   const container=get('outTitle');
+   container.lang='tr';
+   container.replaceChildren();
+   for(const [id,[name]] of dalaRows){
+    const heading=document.createElement('div'), explanation=document.createElement('div');
+    heading.lang='en';
+    heading.textContent='D '+hexId(id)+' · '+name;
+    explanation.textContent=dalaTR[id];
+    explanation.style.cssText='font-size:0.94em;font-weight:400;margin:2px 0 10px';
+    container.append(heading,explanation);
+   }
+  }
+  return;
  }
  const states=(normal[d]||[]).map(([charging,limit,lo,hi])=>
   [charging?tr('Şarj','Charging'):tr('Deşarj','Discharging'),'SOC '+lo+'–'+hi+'%',
