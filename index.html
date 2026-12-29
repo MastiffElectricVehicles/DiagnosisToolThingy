@@ -2397,7 +2397,8 @@ function decodeAndRender(fromLamps=false){
   const action=note&&n!==51?field(note,'action'):'';
   const prefix=scope[n]?'CAN '+scope[n]:ids.length>1||states.length?'LED '+n:'';
   const service=action&&/[a-zA-ZçğıöşüÇĞİÖŞÜ]/.test(action)?(prefix?prefix+' · ':'')+action:'';
-  return show((states.length||ids.length>1)?tr('Birden fazla olasılık','Multiple possibilities'):tr('Sürücü alarmı','Inverter alarm'),
+  extra.push(stopNote());
+  return show(((states.length||ids.length>1)?tr('Birden fazla olasılık','Multiple possibilities'):tr('Sürücü alarmı','Inverter alarm'))+' · Z',
    ids.map(k=>'CAN '+k+' · '+master[k][0]).join('\n'),extra.join('\n\n'),
    service,detail,true);
  }
